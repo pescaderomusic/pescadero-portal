@@ -17,16 +17,20 @@ type EventTypeId = (typeof eventTypes)[number]['id']
 
 const heroContent: Record<
   'wedding' | 'cinema',
-  { headlineLead: string; headlineEmphasis: string; description: string; cta: string; image: string; alt: string; position: string }
+  { headlineLead: string; headlineEmphasis: string; description: string; cta: string; images: { src: string; position: string }[]; alt: string }
 > = {
   wedding: {
     headlineLead: 'Sound as good as',
     headlineEmphasis: 'it looks.',
     description: 'Full-service wedding DJ with professional sound for ceremony, cocktail hour, and reception.',
     cta: 'Book Your Date',
-    image: '/images/site/hero-garrett.jpg',
+    images: [
+      { src: '/images/site/hero-garrett.jpg', position: 'center 30%' },
+      { src: '/images/site/garrett-portrait.jpg', position: 'center 30%' },
+      { src: '/images/site/booth-venue.jpg', position: 'center' },
+      { src: '/images/site/hero-wedding.jpg', position: 'center' },
+    ],
     alt: 'Garrett mixing at the Pescadero Music DJ booth',
-    position: 'center 30%',
   },
   cinema: {
     headlineLead: 'Bring the big screen',
@@ -34,9 +38,8 @@ const heroContent: Record<
     description:
       'A complete outdoor cinema experience for private events. Inflatable screen, projector, and crystal-clear sound — no power hookup needed.',
     cta: 'Check Availability',
-    image: 'https://shxcw5yjydy1kgql.public.blob.vercel-storage.com/hero.jpg',
+    images: [{ src: 'https://shxcw5yjydy1kgql.public.blob.vercel-storage.com/hero.jpg', position: 'center' }],
     alt: 'Pescadero Music outdoor movie night setup',
-    position: 'center',
   },
 }
 
@@ -49,6 +52,17 @@ export default function HomePage() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false)
 
   const [heroSlide, setHeroSlide] = useState<'wedding' | 'cinema'>('wedding')
+  const [heroImg, setHeroImg] = useState(0)
+
+  // Cycle hero photos every 6s (skipped with reduced motion)
+  useEffect(() => {
+    setHeroImg(0)
+    const count = heroContent[heroSlide].images.length
+    if (count < 2) return
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return
+    const t = setInterval(() => setHeroImg((i) => (i + 1) % count), 6000)
+    return () => clearInterval(t)
+  }, [heroSlide])
 
   const [selectedType, setSelectedType] = useState<EventTypeId>('wedding')
   const [checkDate, setCheckDate] = useState('')
@@ -314,9 +328,15 @@ export default function HomePage() {
                                 </span>
                               ))}
                             </div>
-                            <blockquote className="m-0 font-editorial-note text-editorial-note italic text-primary leading-relaxed">
-                              &ldquo;{t.quote}&rdquo;
-                            </blockquote>
+                            {t.quote ? (
+                              <blockquote className="m-0 font-editorial-note text-editorial-note italic text-primary leading-relaxed">
+                                &ldquo;{t.quote}&rdquo;
+                              </blockquote>
+                            ) : (
+                              <p className="m-0 font-editorial-note text-editorial-note italic text-primary leading-relaxed">
+                                {t.rating}-star review
+                              </p>
+                            )}
                             <figcaption className="mt-space-sm font-label-md text-label-md uppercase tracking-widest text-primary">— {t.name}</figcaption>
                           </figure>
                         ))}
@@ -352,12 +372,18 @@ export default function HomePage() {
               <div className="col-span-12 lg:col-span-5 relative">
                 <div className="relative w-full h-[440px] md:h-[600px] bg-primary overflow-hidden shadow-[8px_8px_0px_0px_#07111A]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    alt={h.alt}
-                    className="absolute inset-0 w-full h-full object-cover contrast-110 saturate-[.95]"
-                    style={{ objectPosition: h.position }}
-                    src={h.image}
-                  />
+                  {h.images.map((img, i) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={img.src}
+                      alt={i === heroImg ? h.alt : ''}
+                      aria-hidden={i !== heroImg}
+                      className={`absolute inset-0 w-full h-full object-cover contrast-110 saturate-[.95] transition-opacity duration-1000 ${i === heroImg ? 'opacity-100' : 'opacity-0'}`}
+                      style={{ objectPosition: img.position }}
+                      src={img.src}
+                      loading={i === 0 ? 'eager' : 'lazy'}
+                    />
+                  ))}
                   <div className="absolute inset-0 bg-gradient-to-t from-primary/35 via-transparent to-transparent" />
                 </div>
               </div>

@@ -47,6 +47,8 @@ interface FormState {
   phone: string
   contactMethod: string
   coupleNames: string
+  partnerOne: string
+  partnerTwo: string
   eventName: string
   eventTypesChecked: string[]
   eventDate: string
@@ -69,7 +71,7 @@ interface FormState {
 
 const emptyForm: FormState = {
   firstName: '', lastName: '', email: '', phone: '', contactMethod: '',
-  coupleNames: '', eventName: '', eventTypesChecked: [], eventDate: '',
+  coupleNames: '', partnerOne: '', partnerTwo: '', eventName: '', eventTypesChecked: [], eventDate: '',
   startTime: '', endTime: '', secondDate: '', venue: '', venueAddress: '',
   indoorOutdoor: '', attendance: '', additionalDetails: '', hearAbout: '',
   vendorName: '', vendorType: '', otherHear: '', weddingPackage: '',
@@ -186,7 +188,7 @@ function InquiryWizard() {
       if (!form.email) return 'Email address is required.'
       if (!form.phone) return 'Phone number is required.'
       if (!form.contactMethod) return 'Please select a preferred contact method.'
-      if (eventType === 'wedding' && !form.coupleNames) return 'Please enter the names of the bride & groom.'
+      if (eventType === 'wedding' && (!form.partnerOne.trim() || !form.partnerTwo.trim())) return "Please enter both of the couple's first names."
       if (!form.hearAbout) return 'Please tell us how you heard about us.'
       if (form.hearAbout === 'Another Vendor / Referral' && !form.vendorName) return 'Please enter the vendor name.'
     }
@@ -234,7 +236,9 @@ function InquiryWizard() {
     }
     const payload = {
       firstName: form.firstName, lastName: form.lastName, email: form.email, phone: form.phone,
-      contactMethod: form.contactMethod, coupleNames: form.coupleNames, eventName: form.eventName,
+      contactMethod: form.contactMethod,
+      coupleNames: eventType === 'wedding' ? [form.partnerOne.trim(), form.partnerTwo.trim()].filter(Boolean).join(' & ') : form.coupleNames,
+      eventName: form.eventName,
       eventTypes: form.eventTypesChecked, eventDate: form.eventDate, startTime: form.startTime, endTime: form.endTime,
       venue: form.venue, venueAddress: form.venueAddress, indoorOutdoor: form.indoorOutdoor, attendance: form.attendance,
       additionalDetails: notes, hearAbout: form.hearAbout, vendorName: form.vendorName, vendorType: form.vendorType,
@@ -267,7 +271,7 @@ function InquiryWizard() {
       ['Phone', form.phone],
       ['Contact Via', form.contactMethod || '—'],
     ]
-    if (eventType === 'wedding') rows.push(['Bride & Groom', form.coupleNames])
+    if (eventType === 'wedding') rows.push(['Couple', [form.partnerOne, form.partnerTwo].filter(Boolean).join(' & ')])
     rows.push(
       ['Event', form.eventName],
       ['Date', form.eventDate],
@@ -484,8 +488,11 @@ function InquiryWizard() {
 
                 {eventType === 'wedding' && (
                   <div className="mb-space-sm">
-                    <label className={label}>Name of Bride &amp; Groom</label>
-                    <input className={input} value={form.coupleNames} onChange={(e) => set('coupleNames', e.target.value)} placeholder="e.g. Emily & James" />
+                    <label className={label}>Couple&apos;s First Names</label>
+                    <div className="grid grid-cols-2 gap-2">
+                      <input className={input} value={form.partnerOne} onChange={(e) => set('partnerOne', e.target.value)} placeholder="Emily" aria-label="First partner's first name" />
+                      <input className={input} value={form.partnerTwo} onChange={(e) => set('partnerTwo', e.target.value)} placeholder="James" aria-label="Second partner's first name" />
+                    </div>
                   </div>
                 )}
 

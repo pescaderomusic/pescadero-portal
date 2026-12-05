@@ -4,6 +4,7 @@ import { createClient as createAdmin } from '@supabase/supabase-js'
 import Link from 'next/link'
 import StepControls from './StepControls'
 import TextReviewButton from '@/components/admin/TextReviewButton'
+import InquiryReplyComposer from '@/components/admin/InquiryReplyComposer'
 import { reviewUrl, reviewTextMessage } from '@/lib/review-link'
 
 export const dynamic = 'force-dynamic'
@@ -95,6 +96,12 @@ export default async function AdminClientPage({ params }: { params: { clientId: 
             {email}{inquiry?.phone ? ` · ${inquiry.phone}` : ''}{inquiry?.preferred_contact ? ` · Prefers ${inquiry.preferred_contact}` : ''}
           </p>
         </div>
+
+        {inquiry && !contract && ['new', 'reviewed'].includes(inquiry.status || 'new') && (
+          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.07)', borderRadius: 12, marginBottom: 16, overflow: 'hidden' }}>
+            <InquiryReplyComposer inquiry={inquiry} />
+          </div>
+        )}
 
         <div className="grid grid-cols-1 md:grid-cols-[280px_minmax(0,1fr)] gap-4">
 

@@ -3,6 +3,7 @@ import { createClient as createAdmin } from '@supabase/supabase-js'
 import { createClient } from '@/lib/supabase/server'
 import Link from 'next/link'
 import InquiryStatusActions from '@/components/admin/InquiryStatusActions'
+import InquiryReplyComposer from '@/components/admin/InquiryReplyComposer'
 
 export const dynamic = 'force-dynamic'
 
@@ -205,6 +206,10 @@ export default async function AdminInquiriesPage() {
                   </div>
 
                 </div>
+
+                {['new', 'reviewed'].includes(inq.status || 'new') && (
+                  <InquiryReplyComposer inquiry={inq} />
+                )}
 
               </div>
             )
