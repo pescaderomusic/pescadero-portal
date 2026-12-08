@@ -319,3 +319,7 @@ body {
   font-size: 13px;
   color: var(--teal);
 }
+
+/* ── Client portal (litho) ─────────────────────────────── */
+.lp-field:focus, .lp-field:focus-visible { border-bottom-color: #C8202A !important; outline: none; }
+.lp-field::placeholder { color: rgba(7,17,26,0.4); }

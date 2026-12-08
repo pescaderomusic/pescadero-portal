@@ -2,11 +2,13 @@ export const dynamic = 'force-dynamic'
 
 import Link from 'next/link'
 import PrintButton from '@/components/PrintButton'
+import PortalBar from '@/components/PortalBar'
 
+import { L } from '@/lib/litho'
 const NAVY  = '#07111A'
 const BLUE     = '#44BEC7'
 const CREAM    = '#F5EFE0'
-const DISPLAY  = "'Playfair Display', Georgia, serif"
+const DISPLAY  = "Newsreader, Georgia, serif"
 const UI_FONT  = "'Barlow Condensed', sans-serif"
 const BODY     = "'inter', system-ui, sans-serif"
 const WORDMARK = "'Barlow Condensed', sans-serif"
@@ -16,25 +18,16 @@ export default function PolicyPage() {
   return (
     <>
       <style>{`@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,300;0,400;0,700;1,300;1,400&family=Barlow+Condensed:wght@400;500;700&family=Cormorant+Garamond:ital,wght@0,400;1,400&display=swap');`}</style>
-    <div style={{ minHeight: '100vh', background: `linear-gradient(160deg, ${NAVY} 0%, #0D1E2B 100%)`, fontFamily: BODY }}>
+    <div style={{ minHeight: '100vh', background: L.cream, fontFamily: BODY }}>
 
-      <nav className="no-print" style={{ position: 'sticky', top: 0, zIndex: 100, background: 'rgba(7,17,26,0.96)', backdropFilter: 'blur(20px)', borderBottom: '1px solid rgba(68,190,199,0.1)', padding: '0 28px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-          <img src="https://shxcw5yjydy1kgql.public.blob.vercel-storage.com/logo.png" alt="Pescadero Music" style={{ height: 32, width: 32, objectFit: 'contain' }} />
-          <span style={{ fontFamily: WORDMARK, fontSize: 15, letterSpacing: '3px', color: CREAM, textTransform: 'uppercase' }}>Pescadero Music</span>
-        </div>
-        <div style={{ display: 'flex', alignItems: 'center', gap: 14 }}>
-          <PrintButton style={{ background: 'none', border: `1px solid rgba(68,190,199,0.3)`, borderRadius: 6, color: BLUE, fontSize: 11, fontWeight: 700, padding: '5px 14px', cursor: 'pointer', fontFamily: UI_FONT, letterSpacing: '1.5px' }}>🖨 Print / Save PDF</PrintButton>
-          <Link href="/dashboard" style={{ fontSize: 11, fontFamily: UI_FONT, color: 'rgba(245,239,224,0.35)', textDecoration: 'none', letterSpacing: '1.5px', textTransform: 'uppercase' }}>← Dashboard</Link>
-        </div>
-      </nav>
+      <PortalBar right={<PrintButton style={{ background: 'none', border: `1px solid ${L.rule}`, color: L.ink2, fontSize: 11, padding: '6px 10px', cursor: 'pointer', fontFamily: L.label, letterSpacing: '0.14em', textTransform: 'uppercase', whiteSpace: 'nowrap' }}>🖨 Print</PrintButton>} />
 
       {/* Hero */}
       <div style={{ borderBottom: `1px solid rgba(68,190,199,0.12)`, padding: '52px 24px 44px', textAlign: 'center' }}>
-        <p style={{ margin: '0 0 10px', fontSize: 10, fontFamily: UI_FONT, letterSpacing: '3px', textTransform: 'uppercase', color: BLUE }}>Wedding Sound Services</p>
-        <h1 style={{ margin: '0 0 10px', fontFamily: DISPLAY, fontSize: 40, fontWeight: 300, color: CREAM, lineHeight: 1.1 }}>Service Policy</h1>
-        <p style={{ margin: '0 auto', fontSize: 14, fontFamily: "'Cormorant Garamond', Georgia, serif", fontStyle: 'italic', color: 'rgba(245,239,224,0.55)', maxWidth: 480 }}>Professional Sound for Your Perfect Day</p>
-        <p style={{ marginTop: 16, fontSize: 12, fontFamily: BODY, color: 'rgba(245,239,224,0.25)' }}>garrett@pescaderomusic.com · (210) 727-9328 · pescaderomusic.com</p>
+        <p style={{ margin: '0 0 10px', fontSize: 11, fontFamily: L.label, letterSpacing: '0.16em', textTransform: 'uppercase', color: RED }}>Wedding Sound Services</p>
+        <h1 style={{ margin: '0 0 10px', fontFamily: L.serif, fontSize: 40, fontWeight: 300, color: L.ink, lineHeight: 1.1 }}>Service Policy</h1>
+        <p style={{ margin: '0 auto', fontSize: 14, fontFamily: L.serif, fontStyle: 'italic', color: L.ink2, maxWidth: 480 }}>Professional Sound for Your Perfect Day</p>
+        <p style={{ marginTop: 16, fontSize: 12, fontFamily: BODY, color: 'rgba(7,17,26,0.55)' }}>garrett@pescaderomusic.com · (210) 727-9328 · pescaderomusic.com</p>
       </div>
 
       <div style={{ maxWidth: 800, margin: '0 auto', padding: '52px 24px 80px' }}>
@@ -91,12 +84,12 @@ export default function PolicyPage() {
                 items: ['Two spaces: ceremony + reception', 'Everything in Dance DJ', 'Second independent sound system', 'Ceremony music: prelude, processional, recessional', 'Officiant and vows on the ceremony speakers', 'Cocktail hour or second room covered'],
               },
             ].map(pkg => (
-              <div key={pkg.name} style={{ background: pkg.popular ? 'rgba(68,190,199,0.06)' : 'rgba(255,255,255,0.03)', border: pkg.popular ? `1px solid rgba(68,190,199,0.3)` : '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: 20 }}>
-                {pkg.popular && <p style={{ margin: '0 0 8px', fontSize: 10, fontWeight: 700, letterSpacing: '1.5px', textTransform: 'uppercase', color: RED }}>Most Popular</p>}
-                <p style={{ margin: '0 0 4px', fontFamily: DISPLAY, fontSize: 18, fontWeight: 400, color: CREAM }}>{pkg.name}</p>
-                <p style={{ margin: '0 0 12px', fontSize: 26, fontWeight: 700, color: BLUE }}>{pkg.price}</p>
+              <div key={pkg.name} style={{ background: pkg.popular ? 'rgba(68,190,199,0.06)' : 'rgba(7,17,26,0.14)', border: pkg.popular ? `1px solid rgba(68,190,199,0.3)` : '1px solid rgba(7,17,26,0.14)', padding: 20 }}>
+                {pkg.popular && <p style={{ margin: '0 0 8px', fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: L.label, color: RED }}>Most Popular</p>}
+                <p style={{ margin: '0 0 4px', fontFamily: L.serif, fontSize: 18, fontWeight: 400, color: L.ink }}>{pkg.name}</p>
+                <p style={{ margin: '0 0 12px', fontSize: 26, fontWeight: 700, color: L.tealInk }}>{pkg.price}</p>
                 {pkg.items.map(item => (
-                  <p key={item} style={{ margin: '0 0 6px', fontSize: 12, fontFamily: BODY, color: 'rgba(245,239,224,0.65)' }}>✓ {item}</p>
+                  <p key={item} style={{ margin: '0 0 6px', fontSize: 12, fontFamily: BODY, color: L.ink2 }}>✓ {item}</p>
                 ))}
               </div>
             ))}
@@ -111,10 +104,10 @@ export default function PolicyPage() {
               { range: 'Within 60 miles', fee: 'Free', note: 'of Provo, UT' },
               { range: '60+ miles', fee: 'Consult', note: 'fee discussed during consultation' },
             ].map(({ range, fee, note }) => (
-              <div key={range} style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 10, padding: 18, textAlign: 'center' }}>
-                <p style={{ margin: '0 0 6px', fontSize: 11, fontFamily: UI_FONT, letterSpacing: '1px', color: 'rgba(245,239,224,0.35)' }}>{range}</p>
-                <p style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 700, color: BLUE }}>{fee}</p>
-                <p style={{ margin: 0, fontSize: 11, fontFamily: BODY, color: 'rgba(245,239,224,0.3)', fontStyle: 'italic' }}>{note}</p>
+              <div key={range} style={{ background: 'rgba(7,17,26,0.04)', border: '1px solid rgba(7,17,26,0.14)', padding: 18, textAlign: 'center' }}>
+                <p style={{ margin: '0 0 6px', fontSize: 11, fontFamily: UI_FONT, letterSpacing: '1px', color: 'rgba(7,17,26,0.65)' }}>{range}</p>
+                <p style={{ margin: '0 0 4px', fontSize: 22, fontWeight: 700, color: L.tealInk }}>{fee}</p>
+                <p style={{ margin: 0, fontSize: 11, fontFamily: BODY, color: 'rgba(7,17,26,0.6)', fontStyle: 'italic' }}>{note}</p>
               </div>
             ))}
           </div>
@@ -132,12 +125,12 @@ export default function PolicyPage() {
           <PolicyRow label="Deposit">The deposit is non-refundable under all circumstances, except where Pescadero Music is unable to fulfill the agreed service — in which case a full refund of all payments is issued.</PolicyRow>
           <PolicyRow label="Final Payment Refund Schedule">
             <table style={{ width: '100%', borderCollapse: 'collapse', marginTop: 8 }}>
-              <thead><tr style={{ background: NAVY }}><th style={{ padding: '8px 12px', textAlign: 'left', fontSize: 11, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Window</th><th style={{ padding: '8px 12px', textAlign: 'right', fontSize: 11, color: 'rgba(255,255,255,0.5)', textTransform: 'uppercase', letterSpacing: '1px' }}>Refunded</th></tr></thead>
+              <thead><tr style={{ background: L.cream }}><th style={{ padding: '8px 12px', textAlign: 'left', fontSize: 11, color: L.ink2, textTransform: 'uppercase', fontFamily: L.label, letterSpacing: '0.16em' }}>Window</th><th style={{ padding: '8px 12px', textAlign: 'right', fontSize: 11, color: L.ink2, textTransform: 'uppercase', fontFamily: L.label, letterSpacing: '0.16em' }}>Refunded</th></tr></thead>
               <tbody>
                 {[['14 days – 72 hours before event','100%'],['72 – 24 hours before event','80%'],['Less than 24 hours','50%']].map(([w,r],i) => (
-                  <tr key={w} style={{ background: i%2===0?'rgba(255,255,255,0.03)':'rgba(255,255,255,0.06)' }}>
-                    <td style={{ padding: '9px 12px', fontSize: 12, fontFamily: BODY, color: 'rgba(245,239,224,0.75)' }}>{w}</td>
-                    <td style={{ padding: '9px 12px', fontSize: 13, fontWeight: 700, color: BLUE, textAlign: 'right' }}>{r}</td>
+                  <tr key={w} style={{ background: i%2===0?'rgba(7,17,26,0.14)':'rgba(7,17,26,0.14)' }}>
+                    <td style={{ padding: '9px 12px', fontSize: 12, fontFamily: BODY, color: L.ink }}>{w}</td>
+                    <td style={{ padding: '9px 12px', fontSize: 13, fontWeight: 700, color: L.tealInk, textAlign: 'right' }}>{r}</td>
                   </tr>
                 ))}
               </tbody>
@@ -169,15 +162,15 @@ export default function PolicyPage() {
 
         {/* Footer */}
         <div style={{ borderTop: '1px solid rgba(68,190,199,0.12)', paddingTop: 32, textAlign: 'center', marginTop: 16 }}>
-          <p style={{ margin: '0 0 6px', fontFamily: DISPLAY, fontSize: 20, fontWeight: 300, color: CREAM }}>Thank you for choosing Pescadero Music.</p>
-          <p style={{ margin: '0 0 20px', fontSize: 13, fontFamily: BODY, color: 'rgba(245,239,224,0.35)' }}>We look forward to making your event a success.</p>
+          <p style={{ margin: '0 0 6px', fontFamily: L.serif, fontSize: 20, fontWeight: 300, color: L.ink }}>Thank you for choosing Pescadero Music.</p>
+          <p style={{ margin: '0 0 20px', fontSize: 13, fontFamily: BODY, color: 'rgba(7,17,26,0.65)' }}>We look forward to making your event a success.</p>
           <div style={{ display: 'flex', gap: 12, justifyContent: 'center', flexWrap: 'wrap' }}>
-            <a href="mailto:garrett@pescaderomusic.com" style={{ fontSize: 12, color: BLUE, textDecoration: 'none' }}>garrett@pescaderomusic.com</a>
-            <span style={{ color: 'rgba(255,255,255,0.15)' }}>·</span>
-            <a href="tel:2107279328" style={{ fontSize: 12, color: BLUE, textDecoration: 'none' }}>(210) 727-9328</a>
+            <a href="mailto:garrett@pescaderomusic.com" style={{ fontSize: 12, color: L.tealInk, textDecoration: 'none' }}>garrett@pescaderomusic.com</a>
+            <span style={{ color: 'rgba(7,17,26,0.5)' }}>·</span>
+            <a href="tel:2107279328" style={{ fontSize: 12, color: L.tealInk, textDecoration: 'none' }}>(210) 727-9328</a>
           </div>
           <div style={{ marginTop: 20 }} className="no-print">
-            <Link href="/inquiry" style={{ display: 'inline-block', padding: '11px 28px', borderRadius: 8, background: RED, color: 'white', textDecoration: 'none', fontSize: 13, fontFamily: UI_FONT, letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500 }}>
+            <Link href="/inquiry" style={{ display: 'inline-block', padding: '11px 28px', background: RED, color: L.cream, textDecoration: 'none', fontSize: 13, fontFamily: L.label, letterSpacing: '0.16em', textTransform: 'uppercase', fontWeight: 500 }}>
               Ready to Book? Submit an Inquiry →
             </Link>
           </div>
@@ -194,9 +187,9 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title: string;
   const CREAM = '#F5EFE0'; const DISPLAY = "'Playfair Display', Georgia, serif"; const UI_FONT = "'Barlow Condensed', sans-serif"; const BODY = "'inter', system-ui, sans-serif"
   return (
     <div style={{ marginBottom: 44 }}>
-      <p style={{ margin: '0 0 6px', fontSize: 10, fontFamily: UI_FONT, fontWeight: 500, letterSpacing: '2px', textTransform: 'uppercase', color: BLUE }}>{eyebrow}</p>
-      <h2 style={{ margin: '0 0 16px', fontFamily: DISPLAY, fontSize: 28, color: CREAM, fontWeight: 300, borderBottom: `2px solid ${RED}`, paddingBottom: 8 }}>{title}</h2>
-      <div style={{ fontSize: 13, fontFamily: BODY, color: 'rgba(245,239,224,0.7)', lineHeight: 1.8 }}>{children}</div>
+      <p style={{ margin: '0 0 6px', fontSize: 11, fontFamily: L.label, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: RED }}>{eyebrow}</p>
+      <h2 style={{ margin: '0 0 16px', fontFamily: L.serif, fontSize: 28, color: L.ink, fontWeight: 300, borderBottom: `2px solid ${L.ink}`, paddingBottom: 8 }}>{title}</h2>
+      <div style={{ fontSize: 15, fontFamily: BODY, color: L.ink2, lineHeight: 1.7 }}>{children}</div>
     </div>
   )
 }
@@ -204,8 +197,8 @@ function Section({ eyebrow, title, children }: { eyebrow: string; title: string;
 function PolicyRow({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <div style={{ marginBottom: 16 }}>
-      <p style={{ margin: '0 0 4px', fontFamily: DISPLAY, fontWeight: 400, color: CREAM, fontSize: 14 }}>{label}</p>
-      <div style={{ fontSize: 13, fontFamily: BODY, color: 'rgba(245,239,224,0.65)', lineHeight: 1.7 }}>{children}</div>
+      <p style={{ margin: '0 0 4px', fontFamily: L.serif, fontWeight: 400, color: L.ink, fontSize: 14 }}>{label}</p>
+      <div style={{ fontSize: 13, fontFamily: BODY, color: L.ink2, lineHeight: 1.7 }}>{children}</div>
     </div>
   )
 }

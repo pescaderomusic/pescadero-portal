@@ -4,9 +4,10 @@ import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 
+import { L } from '@/lib/litho'
 const NAVY = '#0D1B2A'
 const BLUE = '#44BEC7'
-const RED  = '#D62828'
+const RED  = '#C8202A'
 
 export default function FinalPaymentPage() {
   const router = useRouter()
@@ -58,8 +59,8 @@ export default function FinalPaymentPage() {
   }
 
   if (loading) return (
-    <div style={{ minHeight: '100vh', background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <p style={{ color: 'rgba(255,255,255,0.4)', fontFamily: 'Poppins, sans-serif' }}>Loading…</p>
+    <div style={{ minHeight: '100vh', background: L.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <p style={{ color: 'rgba(7,17,26,0.7)', fontFamily: L.body }}>Loading…</p>
     </div>
   )
 
@@ -71,66 +72,66 @@ export default function FinalPaymentPage() {
     : '7 days before your event'
 
   return (
-    <div style={{ minHeight: '100vh', background: `linear-gradient(160deg, ${NAVY} 0%, #0A1828 100%)`, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: 'Poppins, sans-serif', padding: 24 }}>
+    <div style={{ minHeight: '100vh', background: L.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: L.body, padding: 24 }}>
       <div style={{ maxWidth: 500, width: '100%' }}>
 
-        <Link href="/dashboard" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(255,255,255,0.35)', textDecoration: 'none', fontSize: 11, marginBottom: 28, letterSpacing: '1px' }}>
+        <Link href="/dashboard" style={{ display: 'inline-flex', alignItems: 'center', gap: 6, color: 'rgba(7,17,26,0.65)', textDecoration: 'none', fontSize: 11, marginBottom: 28, letterSpacing: '1px' }}>
           ← Dashboard
         </Link>
 
         <div style={{ textAlign: 'center', marginBottom: 32 }}>
-          <p style={{ margin: '0 0 8px', fontSize: 10, letterSpacing: '2px', textTransform: 'uppercase', color: BLUE }}>Step 06 — Final Payment</p>
-          <h1 style={{ margin: '0 0 8px', fontFamily: 'Lora, serif', fontStyle: 'italic', fontSize: 28, color: 'white' }}>Balance Due</h1>
-          <p style={{ margin: 0, fontSize: 13, color: 'rgba(255,255,255,0.45)' }}>Due by {dueDate}</p>
+          <p style={{ margin: '0 0 8px', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: L.label, color: RED }}>Step 06 — Final Payment</p>
+          <h1 style={{ margin: '0 0 8px', fontFamily: L.serif, fontSize: 28, color: L.ink }}>Balance Due</h1>
+          <p style={{ margin: 0, fontSize: 13, color: 'rgba(7,17,26,0.75)' }}>Due by {dueDate}</p>
         </div>
 
         {finalPaid ? (
-          <div style={{ background: 'rgba(76,175,80,0.08)', border: '1px solid rgba(76,175,80,0.25)', borderRadius: 14, padding: '32px', textAlign: 'center' }}>
+          <div style={{ background: 'rgba(76,175,80,0.08)', border: '1px solid rgba(76,175,80,0.25)', padding: '32px', textAlign: 'center' }}>
             <p style={{ fontSize: 48, margin: '0 0 16px' }}>✅</p>
-            <h2 style={{ fontFamily: 'Lora, serif', fontStyle: 'italic', color: 'white', fontSize: 22, margin: '0 0 8px' }}>Fully Paid!</h2>
-            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.5)', margin: '0 0 24px' }}>Your booking is completely confirmed. See you on event day!</p>
-            <Link href="/dashboard" style={{ display: 'inline-block', padding: '12px 28px', borderRadius: 8, background: RED, color: 'white', textDecoration: 'none', fontSize: 13, fontWeight: 700 }}>
+            <h2 style={{ fontFamily: L.serif, color: L.ink, fontSize: 22, margin: '0 0 8px' }}>Fully Paid!</h2>
+            <p style={{ fontSize: 13, color: L.ink2, margin: '0 0 24px' }}>Your booking is completely confirmed. See you on event day!</p>
+            <Link href="/dashboard" style={{ fontFamily: L.label, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', boxShadow: `3px 3px 0 ${L.ink}`, display: 'inline-block', padding: '12px 28px', background: RED, color: L.cream, textDecoration: 'none', fontSize: 13, }}>
               Back to Dashboard →
             </Link>
           </div>
         ) : !depositPaid ? (
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '32px', textAlign: 'center' }}>
-            <p style={{ fontSize: 13, color: 'rgba(255,255,255,0.4)', margin: '0 0 20px' }}>Final payment is available after your deposit is paid.</p>
-            <Link href="/contract/payment" style={{ display: 'inline-block', padding: '12px 24px', borderRadius: 8, background: RED, color: 'white', textDecoration: 'none', fontSize: 13, fontWeight: 700 }}>
+          <div style={{ background: L.card, boxShadow: `4px 4px 0 ${L.ink}`, padding: '32px', textAlign: 'center' }}>
+            <p style={{ fontSize: 13, color: 'rgba(7,17,26,0.7)', margin: '0 0 20px' }}>Final payment is available after your deposit is paid.</p>
+            <Link href="/contract/payment" style={{ fontFamily: L.label, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', boxShadow: `3px 3px 0 ${L.ink}`, display: 'inline-block', padding: '12px 24px', background: RED, color: L.cream, textDecoration: 'none', fontSize: 13, }}>
               Pay Deposit First →
             </Link>
           </div>
         ) : (
-          <div style={{ background: 'rgba(255,255,255,0.03)', border: '1px solid rgba(255,255,255,0.08)', borderRadius: 14, padding: '28px 32px' }}>
+          <div style={{ background: L.card, boxShadow: `4px 4px 0 ${L.ink}`, padding: '28px 32px' }}>
 
             {/* Amount */}
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 20, borderBottom: '1px solid rgba(255,255,255,0.07)' }}>
+            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20, paddingBottom: 20, borderBottom: '1px solid rgba(7,17,26,0.14)' }}>
               <div>
-                <p style={{ margin: '0 0 2px', fontSize: 13, color: 'rgba(255,255,255,0.6)' }}>Final Balance</p>
-                <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>{contract?.event_type || 'Live Sound Service'}</p>
+                <p style={{ margin: '0 0 2px', fontSize: 13, color: L.ink2 }}>Final Balance</p>
+                <p style={{ margin: 0, fontSize: 11, color: 'rgba(7,17,26,0.6)' }}>{contract?.event_type || 'Live Sound Service'}</p>
               </div>
-              <span style={{ fontSize: 32, fontWeight: 700, color: 'white' }}>${finalAmt}</span>
+              <span style={{ fontSize: 32, fontWeight: 700, color: L.ink }}>${finalAmt}</span>
             </div>
 
             {/* Security note */}
-            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 22, padding: '12px 14px', background: 'rgba(68,190,199,0.06)', borderRadius: 9, border: '1px solid rgba(68,190,199,0.15)' }}>
+            <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10, marginBottom: 22, padding: '12px 14px', background: 'rgba(68,190,199,0.06)', border: '1px solid rgba(68,190,199,0.15)' }}>
               <span style={{ fontSize: 16 }}>🔒</span>
-              <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.45)', lineHeight: 1.6 }}>
-                Redirects to <strong style={{ color: BLUE }}>Stripe</strong> — your card is never stored by Pescadero Music.
+              <p style={{ margin: 0, fontSize: 11, color: 'rgba(7,17,26,0.75)', lineHeight: 1.6 }}>
+                Redirects to <strong style={{ color: L.tealInk }}>Stripe</strong> — your card is never stored by Pescadero Music.
               </p>
             </div>
 
             {error && (
-              <div style={{ background: 'rgba(214,40,40,0.1)', border: '1px solid rgba(214,40,40,0.3)', borderRadius: 8, padding: '10px 14px', marginBottom: 16, color: '#FF8A80', fontSize: 12 }}>
+              <div style={{ background: 'rgba(214,40,40,0.1)', border: '1px solid rgba(214,40,40,0.3)', padding: '10px 14px', marginBottom: 16, color: '#FF8A80', fontSize: 12 }}>
                 {error}
               </div>
             )}
 
-            <button onClick={handlePay} disabled={paying || finalAmt === 0} style={{ width: '100%', padding: '14px', borderRadius: 10, border: 'none', background: paying ? 'rgba(214,40,40,0.5)' : RED, color: 'white', fontSize: 14, fontWeight: 700, cursor: paying ? 'not-allowed' : 'pointer', fontFamily: 'Poppins, sans-serif', boxShadow: paying ? 'none' : '0 4px 24px rgba(214,40,40,0.35)' }}>
+            <button onClick={handlePay} disabled={paying || finalAmt === 0} style={{ width: '100%', padding: '14px', border: 'none', background: paying ? 'rgba(200,32,42,0.5)' : RED, color: L.cream, fontSize: 14, fontFamily: L.label, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', boxShadow: `3px 3px 0 ${L.ink}`, cursor: paying ? 'not-allowed' : 'pointer' }}>
               {paying ? 'Redirecting to Stripe…' : `Pay $${finalAmt} Final Balance →`}
             </button>
 
-            <p style={{ textAlign: 'center', marginTop: 14, fontSize: 11, color: 'rgba(255,255,255,0.25)' }}>
+            <p style={{ textAlign: 'center', marginTop: 14, fontSize: 11, color: 'rgba(7,17,26,0.55)' }}>
               Questions? Email garrett@pescaderomusic.com
             </p>
           </div>

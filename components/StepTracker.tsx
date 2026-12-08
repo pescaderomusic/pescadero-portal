@@ -7,10 +7,10 @@ import VinylCountdown from '@/components/VinylCountdown'
 // Dynamic business-state colors (computed per booking state in getCard()) stay as raw hex —
 // Tailwind's JIT can't reliably pick up fully dynamic class names built from these at runtime,
 // so they're applied via inline style while everything structural/static uses Tailwind tokens.
-const NAVY  = '#07111A'
+const INK   = '#07111A'
 const BLUE  = '#44BEC7'
 const RED   = '#C8202A'
-const GREEN = '#4CAF50'
+const GREEN = '#2F7D4F'
 const GOLD  = '#C8A96E'
 const CREAM = '#F5EFE0'
 
@@ -302,248 +302,233 @@ export default function StepTracker({ booking, clientName, justPaid, paymentType
 
   const card = getCard()
 
+  // Status chip colours for the next-step card, by business state
+  const chip = (c: string, locked?: boolean) =>
+    locked ? { bg: INK, fg: CREAM }
+    : c === RED ? { bg: RED, fg: CREAM }
+    : c === GREEN ? { bg: '#DCEBDF', fg: '#1E5634' }
+    : c === GOLD ? { bg: '#EFE3C8', fg: '#6B5321' }
+    : { bg: '#D6F0F2', fg: '#0B5F66' }
+
+  const quiet = 'flex-1 min-w-[140px] text-center px-space-md py-space-sm bg-surface-container border border-solid border-primary/15 text-primary font-label-sm text-label-sm uppercase tracking-wider no-underline'
+
   return (
-    <div className="min-h-screen bg-primary text-on-primary font-body-md">
-      {/* NAV */}
-      <nav className="sticky top-0 z-50 bg-primary/95 backdrop-blur-md border-b border-on-primary/10 h-16 px-4 sm:px-6 flex items-center justify-between">
-        <Link href="/" className="flex items-center gap-3">
-          <div className="bg-on-primary text-primary font-label-md text-label-md px-2 py-1 uppercase tracking-widest">PM</div>
-          <span className="hidden sm:inline font-label-sm text-label-sm uppercase tracking-widest text-on-primary/60">
-            Pescadero Music
-          </span>
-        </Link>
-        <div className="flex items-center gap-4">
-          <span className="font-label-sm text-label-sm uppercase tracking-wider text-on-primary/50">Hi, {firstName}</span>
-          <Link href="/auth/signout" className="font-label-sm text-label-sm uppercase tracking-widest text-on-primary/30 hover:text-on-primary/60">
-            Sign Out
-          </Link>
-        </div>
-      </nav>
-
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 py-10 sm:py-14 pb-20">
-        {justPaid && (
-          <div className="bg-[rgba(76,175,80,0.1)] border border-[rgba(76,175,80,0.25)] p-space-md mb-space-xl flex items-center gap-3">
-            <span className="text-2xl">🎉</span>
-            <div>
-              <p className="font-headline-sm text-headline-sm text-[#4CAF50] m-0">
-                {paymentType === 'final' ? "Fully paid — you're all set!" : 'Deposit paid — your date is secured!'}
-              </p>
-              <p className="font-body-sm text-body-sm text-on-primary/50 mt-1 mb-0">Garrett has been notified.</p>
-            </div>
+    <div className="text-on-surface font-body-md">
+      {justPaid && (
+        <div className="bg-[#DCEBDF] shadow-[4px_4px_0px_0px_#2F7D4F] p-space-md mb-space-lg flex items-center gap-3">
+          <span className="text-2xl">🎉</span>
+          <div>
+            <p className="font-headline-sm text-[20px] leading-tight text-[#1E5634] m-0">
+              {paymentType === 'final' ? "Fully paid — you're all set!" : 'Deposit paid — your date is secured!'}
+            </p>
+            <p className="font-body-sm text-body-sm text-[#1E5634]/80 mt-1 mb-0">Garrett has been notified.</p>
           </div>
-        )}
+        </div>
+      )}
 
-        {!noBooking && (
-          <div className="bg-surface-container text-on-surface shadow-[4px_4px_0px_0px_rgba(245,239,224,0.12)] p-space-lg mb-space-xl flex flex-wrap items-center justify-between gap-space-md">
-            <div className="min-w-0">
-              <p className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1">Your Event</p>
-              <p className="font-display-xl text-headline-md truncate">
-                {b?.couple_names || b?.event_name || b?.event_type || `${firstName}'s Event`}
+      {!noBooking && (
+        <div className="bg-surface-container shadow-[4px_4px_0px_0px_#07111A] p-space-lg mb-space-lg flex flex-wrap items-center justify-between gap-space-md">
+          <div className="min-w-0">
+            <p className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant mb-1">Your Event</p>
+            <p className="font-headline-md text-[28px] leading-tight text-primary truncate">
+              {b?.couple_names || b?.event_name || b?.event_type || `${firstName}'s Event`}
+            </p>
+            {b?.event_date && (
+              <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
+                {fmtDate(b.event_date)}{b.venue_name ? ` · ${b.venue_name}` : ''}
               </p>
-              {b?.event_date && (
-                <p className="font-body-sm text-body-sm text-on-surface-variant mt-1">
-                  {fmtDate(b.event_date)}{b.venue_name ? ` · ${b.venue_name}` : ''}
-                </p>
-              )}
-            </div>
-            {daysUntil !== null && daysUntil <= 0 && (
-              <p className="font-headline-sm text-headline-sm text-[#4CAF50] m-0">Today! 🎉</p>
             )}
           </div>
-        )}
-
-        {!noBooking && daysUntil !== null && daysUntil > 0 && (
-          <div className="bg-primary text-on-primary shadow-[4px_4px_0px_0px_rgba(245,239,224,0.12)] p-space-lg mb-space-xl flex items-center justify-center">
-            <VinylCountdown days={daysUntil} />
-          </div>
-        )}
-
-        {noBooking && (
-          <div className="text-center mb-space-xl">
-            <h1 className="font-display-xl text-headline-lg mb-2">Let&rsquo;s Make Your Day Unforgettable</h1>
-            <p className="font-body-md text-body-md text-on-primary/50">Start by submitting your inquiry below.</p>
-          </div>
-        )}
-
-        {/* STEP TRACKER RIBBON */}
-        <div className="mb-2 relative">
-          <div className="absolute top-[22px] left-[4%] right-[4%] h-0.5 bg-on-primary/10 z-0" />
-          <div
-            className="absolute top-[22px] left-[4%] h-0.5 z-[1] bg-secondary transition-all duration-700"
-            style={{ width: completedCount === 0 ? '0%' : `${Math.min((completedCount / (steps.length + 0.8)) * 92, 88)}%` }}
-          />
-          <div className="flex items-start relative z-[2]">
-            {steps.map(step => {
-              const isComplete = step.s === 'complete'
-              const isActive   = step.s === 'active'
-              const isLocked   = step.s === 'locked'
-              const isSel      = selectedStep === step.key
-              const size = isSel ? 44 : isActive ? 40 : 36
-              return (
-                <button
-                  key={step.key}
-                  onClick={() => handleStepClick(step.key)}
-                  className="flex-1 flex flex-col items-center gap-1.5 select-none bg-transparent border-0 p-0 appearance-none cursor-pointer"
-                >
-                  <div
-                    className="rounded-full flex items-center justify-center shrink-0 transition-all"
-                    style={{
-                      width: size, height: size,
-                      border: `2px solid ${isSel ? CREAM : isComplete ? '#4CAF50' : isActive ? BLUE : 'rgba(245,239,224,0.15)'}`,
-                      background: NAVY,
-                      boxShadow: isSel ? '0 0 0 3px rgba(245,239,224,0.15)' : isActive ? `0 0 20px ${BLUE}40` : 'none',
-                    }}
-                  >
-                    {isComplete
-                      ? <span className="text-base text-[#4CAF50]">✓</span>
-                      : <span className="font-label-sm text-on-primary" style={{ color: isSel ? CREAM : isActive ? BLUE : 'rgba(245,239,224,0.25)' }}>{step.num}</span>}
-                  </div>
-                  <p
-                    className="font-label-sm text-[9px] uppercase tracking-wide text-center"
-                    style={{ color: isSel ? CREAM : isLocked ? 'rgba(245,239,224,0.25)' : CREAM }}
-                  >
-                    {step.label}
-                  </p>
-                </button>
-              )
-            })}
-
-            {/* Event Day */}
-            <button onClick={() => handleStepClick('event')} className="flex-[1.2] flex flex-col items-center gap-1.5 select-none bg-transparent border-0 p-0 appearance-none cursor-pointer">
-              <div
-                className="rounded-full flex items-center justify-center shrink-0 transition-all"
-                style={{
-                  width: selectedStep === 'event' ? 56 : 52, height: selectedStep === 'event' ? 56 : 52,
-                  border: `3px solid ${selectedStep === 'event' ? CREAM : eventDone ? '#4CAF50' : RED}`,
-                  background: NAVY,
-                  boxShadow: selectedStep === 'event' ? '0 0 0 3px rgba(245,239,224,0.15)' : `0 0 28px ${eventDone ? '#4CAF50' : RED}35`,
-                }}
-              >
-                {eventDone ? <span className="text-xl text-[#4CAF50]">✓</span> : <span className="text-lg">🎵</span>}
-              </div>
-              <p className="font-label-sm text-[9px] uppercase tracking-wide text-center" style={{ color: selectedStep === 'event' ? CREAM : eventDone ? '#4CAF50' : RED }}>
-                Event Day
-              </p>
-              {daysUntil !== null && daysUntil > 0 && selectedStep !== 'event' && (
-                <div className="text-center">
-                  <p className="font-display-xl text-sm leading-none">{daysUntil}d</p>
-                  <p className="font-label-sm text-[8px] text-on-primary/40">to go</p>
-                </div>
-              )}
-            </button>
-
-            {/* Review */}
-            <button onClick={() => handleStepClick('review')} className="flex-1 flex flex-col items-center gap-1.5 select-none bg-transparent border-0 p-0 appearance-none cursor-pointer">
-              <div
-                className="rounded-full flex items-center justify-center shrink-0 transition-all"
-                style={{
-                  width: selectedStep === 'review' ? 40 : 36, height: selectedStep === 'review' ? 40 : 36,
-                  border: `2px solid ${selectedStep === 'review' ? CREAM : eventDone ? GOLD : 'rgba(245,239,224,0.1)'}`,
-                  background: NAVY,
-                  boxShadow: selectedStep === 'review' ? '0 0 0 3px rgba(245,239,224,0.15)' : 'none',
-                }}
-              >
-                <span className="text-sm" style={{ filter: eventDone ? 'none' : 'grayscale(1) opacity(0.25)' }}>⭐</span>
-              </div>
-              <p className="font-label-sm text-[9px] uppercase tracking-wide text-center" style={{ color: selectedStep === 'review' ? CREAM : eventDone ? GOLD : 'rgba(245,239,224,0.25)' }}>
-                Review
-              </p>
-            </button>
-          </div>
+          {daysUntil !== null && daysUntil <= 0 && (
+            <p className="font-headline-sm text-headline-sm text-[#2F7D4F] m-0">Today! 🎉</p>
+          )}
         </div>
+      )}
 
-        <p className="text-center font-label-sm text-label-sm tracking-widest text-on-primary/30 my-space-md">
-          {selectedStep ? 'Tap again to dismiss' : 'Tap any step to learn more'}
-        </p>
+      {!noBooking && daysUntil !== null && daysUntil > 0 && (
+        <div className="bg-primary text-on-primary shadow-[4px_4px_0px_0px_#C8202A] p-space-lg mb-space-lg flex items-center justify-center">
+          <VinylCountdown days={daysUntil} />
+        </div>
+      )}
 
-        {card && (() => {
-          const isLocked = !!card.locked
-          return (
+      {noBooking && (
+        <div className="bg-surface-container shadow-[4px_4px_0px_0px_#07111A] p-space-lg text-center mb-space-lg">
+          <h1 className="font-headline-md text-[30px] leading-tight text-primary mb-2">Let&rsquo;s Make Your Day Unforgettable</h1>
+          <p className="font-body-md text-body-md text-on-surface-variant">Start by submitting your inquiry below.</p>
+        </div>
+      )}
+
+      {/* STEP TRACKER RIBBON */}
+      <div className="mt-space-lg mb-2 relative">
+        <div className="absolute top-[18px] left-[5%] right-[5%] h-0.5 bg-primary/15 z-0" />
+        <div
+          className="absolute top-[18px] left-[5%] h-0.5 z-[1] bg-secondary transition-all duration-700"
+          style={{ width: completedCount === 0 ? '0%' : `${Math.min((completedCount / (steps.length + 0.8)) * 92, 88)}%` }}
+        />
+        <div className="flex items-start relative z-[2]">
+          {steps.map(step => {
+            const isComplete = step.s === 'complete'
+            const isActive   = step.s === 'active'
+            const isLocked   = step.s === 'locked'
+            const isSel      = selectedStep === step.key
+            const size = isActive || isSel ? 38 : 34
+            return (
+              <button
+                key={step.key}
+                onClick={() => handleStepClick(step.key)}
+                aria-pressed={isSel}
+                className="flex-1 flex flex-col items-center gap-1.5 select-none bg-transparent border-0 p-0 appearance-none cursor-pointer"
+              >
+                <div
+                  className="rounded-full flex items-center justify-center shrink-0 transition-all"
+                  style={{
+                    width: size, height: size,
+                    background: isComplete ? INK : CREAM,
+                    border: `2px solid ${isComplete ? INK : isActive ? RED : isSel ? INK : 'rgba(7,17,26,0.22)'}`,
+                    boxShadow: isSel ? '0 0 0 4px rgba(7,17,26,0.12)' : isActive ? '0 0 0 4px rgba(200,32,42,0.12)' : 'none',
+                  }}
+                >
+                  {isComplete
+                    ? <span className="text-sm" style={{ color: CREAM }}>✓</span>
+                    : <span className="font-label-md text-[13px]" style={{ color: isActive ? RED : isSel ? INK : 'rgba(7,17,26,0.4)' }}>{step.num}</span>}
+                </div>
+                <p
+                  className="font-label-sm text-[9px] uppercase tracking-wide text-center leading-tight"
+                  style={{ color: isLocked && !isSel ? 'rgba(7,17,26,0.4)' : INK }}
+                >
+                  {step.label}
+                </p>
+              </button>
+            )
+          })}
+
+          {/* Event Day */}
+          <button onClick={() => handleStepClick('event')} aria-pressed={selectedStep === 'event'} className="flex-[1.2] flex flex-col items-center gap-1.5 select-none bg-transparent border-0 p-0 appearance-none cursor-pointer">
             <div
-              className="p-space-lg mb-space-lg"
+              className="rounded-full flex items-center justify-center shrink-0 transition-all -mt-[5px]"
               style={{
-                background: isLocked ? 'rgba(245,239,224,0.04)' : `${card.color}14`,
-                border: `1px solid ${isLocked ? 'rgba(245,239,224,0.1)' : `${card.color}40`}`,
-                borderLeft: `4px solid ${isLocked ? 'rgba(245,239,224,0.2)' : card.color}`,
+                width: 46, height: 46,
+                background: eventDone ? INK : CREAM,
+                border: `3px solid ${eventDone ? INK : RED}`,
+                boxShadow: selectedStep === 'event' ? '0 0 0 4px rgba(7,17,26,0.12)' : 'none',
               }}
             >
-              <div className="flex flex-wrap items-start justify-between gap-space-md">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-2 mb-1">
-                    <p className="font-label-sm text-label-sm uppercase tracking-widest" style={{ color: isLocked ? 'rgba(245,239,224,0.3)' : card.color }}>
-                      {card.eyebrow}
-                    </p>
-                    {isLocked && <span className="font-body-sm text-on-primary/30">🔒 Locked</span>}
-                  </div>
-                  <p className="font-headline-sm text-headline-sm mb-1" style={{ color: isLocked ? 'rgba(245,239,224,0.4)' : CREAM }}>
-                    {card.title}
-                  </p>
-                  <p className="font-body-sm text-body-sm leading-relaxed" style={{ color: isLocked ? 'rgba(245,239,224,0.3)' : 'rgba(245,239,224,0.7)' }}>
-                    {card.body}
-                  </p>
-                  {selectedStep && (
-                    <button onClick={() => setSelectedStep(null)} className="mt-3 font-label-sm text-label-sm tracking-wider text-on-primary/30 hover:text-on-primary/50 bg-transparent border-0 p-0 appearance-none cursor-pointer">
-                      ← Back to your next step
-                    </button>
-                  )}
-                </div>
-                {card.action && !isLocked && (
-                  <Link
-                    href={card.action.href}
-                    className="bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md uppercase px-space-md py-space-sm shadow-[3px_3px_0px_0px_#07111A] whitespace-nowrap shrink-0"
-                  >
-                    {card.action.label}
-                  </Link>
-                )}
+              {eventDone ? <span className="text-lg" style={{ color: CREAM }}>✓</span> : <span className="text-lg" style={{ color: RED }}>♪</span>}
+            </div>
+            <p className="font-label-sm text-[9px] uppercase tracking-wide text-center" style={{ color: eventDone ? INK : RED }}>
+              Event Day
+            </p>
+            {daysUntil !== null && daysUntil > 0 && selectedStep !== 'event' && (
+              <div className="text-center">
+                <p className="font-headline-sm text-sm leading-none text-primary">{daysUntil}d</p>
+                <p className="font-label-sm text-[8px] uppercase text-on-surface-variant">to go</p>
               </div>
-            </div>
-          )
-        })()}
+            )}
+          </button>
 
-        <div className="flex flex-wrap gap-2">
-          {b?.step_contract && ['signed','client_signed','complete'].includes(b.step_contract) && (
-            <Link href="/contract" className="flex-1 min-w-[140px] text-center px-space-md py-space-sm border border-on-primary/10 bg-on-primary/5 text-on-primary/60 font-label-sm text-label-sm uppercase tracking-wider">
-              View Contract
-            </Link>
-          )}
-          {b?.step_inquiry === 'complete' && (
-            <Link href="/inquiry/view" className="flex-1 min-w-[140px] text-center px-space-md py-space-sm border border-on-primary/10 bg-on-primary/5 text-on-primary/60 font-label-sm text-label-sm uppercase tracking-wider">
-              View Inquiry
-            </Link>
-          )}
-          {eventDone && (
-            <Link href="/review" className="flex-1 min-w-[140px] text-center px-space-md py-space-sm border font-label-sm text-label-sm uppercase tracking-wider" style={{ borderColor: `${GOLD}4D`, background: `${GOLD}15`, color: GOLD }}>
-              Leave a Review ⭐
-            </Link>
-          )}
-          <Link href="/policy" className="flex-1 min-w-[140px] text-center px-space-md py-space-sm border border-on-primary/10 bg-on-primary/5 text-on-primary/60 font-label-sm text-label-sm uppercase tracking-wider">
-            Service Policy
-          </Link>
+          {/* Review */}
+          <button onClick={() => handleStepClick('review')} aria-pressed={selectedStep === 'review'} className="flex-1 flex flex-col items-center gap-1.5 select-none bg-transparent border-0 p-0 appearance-none cursor-pointer">
+            <div
+              className="rounded-full flex items-center justify-center shrink-0 transition-all"
+              style={{
+                width: 34, height: 34,
+                background: CREAM,
+                border: `2px solid ${eventDone ? GOLD : selectedStep === 'review' ? INK : 'rgba(7,17,26,0.22)'}`,
+                boxShadow: selectedStep === 'review' ? '0 0 0 4px rgba(7,17,26,0.12)' : 'none',
+              }}
+            >
+              <span className="text-sm" style={{ filter: eventDone ? 'none' : 'grayscale(1) opacity(0.35)' }}>⭐</span>
+            </div>
+            <p className="font-label-sm text-[9px] uppercase tracking-wide text-center" style={{ color: eventDone ? '#6B5321' : 'rgba(7,17,26,0.4)' }}>
+              Review
+            </p>
+          </button>
         </div>
-
-        {isGarrett && (
-          <div className="mt-space-md p-space-md border border-tertiary/25 bg-tertiary/5">
-            <p className="font-label-sm text-[9px] uppercase tracking-widest text-tertiary/70 mb-2">Dev Access</p>
-            <div className="flex flex-wrap gap-1.5">
-              {[
-                { label: 'Inquiry', href: '/inquiry' },
-                { label: 'Contract', href: '/contract' },
-                { label: 'Planning', href: '/planning' },
-                { label: 'Final Pay', href: '/contract/final-payment' },
-                { label: 'Admin', href: '/admin' },
-              ].map(({ label, href }) => (
-                <Link key={href} href={href} className="px-3 py-1.5 border border-tertiary/25 bg-tertiary/10 text-tertiary font-label-sm text-label-sm uppercase tracking-wider">
-                  {label}
-                </Link>
-              ))}
-            </div>
-          </div>
-        )}
-
-        <p className="text-center mt-space-xl font-body-sm text-body-sm text-on-primary/25">
-          Questions? <a href="mailto:garrett@pescaderomusic.com" className="text-tertiary">garrett@pescaderomusic.com</a> · (210) 727-9328
-        </p>
       </div>
+
+      <p className="text-center font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant my-space-md">
+        {selectedStep ? 'Tap again to dismiss' : 'Tap any step to learn more'}
+      </p>
+
+      {card && (() => {
+        const isLocked = !!card.locked
+        const c = chip(card.color, isLocked)
+        const isAction = !isLocked && card.color === RED
+        return (
+          <div
+            className="p-space-lg mb-space-lg"
+            style={isLocked
+              ? { background: '#F9F3E4', border: '1px dashed rgba(7,17,26,0.35)' }
+              : { background: '#F9F3E4', border: `2px solid ${INK}`, boxShadow: `4px 4px 0 ${isAction ? RED : INK}` }}
+          >
+            <div className="flex flex-wrap items-center gap-2 mb-2">
+              <span className="font-label-sm text-label-sm uppercase tracking-widest px-2 py-0.5" style={{ background: c.bg, color: c.fg }}>
+                {card.eyebrow}
+              </span>
+              {isLocked && <span className="font-body-sm text-body-sm text-on-surface-variant">🔒 Locked</span>}
+            </div>
+            <p className="font-headline-sm text-headline-sm mb-1" style={{ color: isLocked ? 'rgba(7,17,26,0.6)' : INK }}>
+              {card.title}
+            </p>
+            <p className="font-body-md text-body-md text-on-surface-variant leading-relaxed">
+              {card.body}
+            </p>
+            {card.action && !isLocked && (
+              <Link
+                href={card.action.href}
+                className="mt-space-md flex items-center justify-center min-h-[46px] w-full sm:w-auto sm:inline-flex px-space-lg bg-secondary hover:bg-secondary-container text-on-secondary font-label-md text-label-md uppercase shadow-[3px_3px_0px_0px_#07111A] no-underline"
+              >
+                {card.action.label}
+              </Link>
+            )}
+            {selectedStep && (
+              <div>
+                <button onClick={() => setSelectedStep(null)} className="mt-3 font-label-sm text-label-sm uppercase tracking-wider text-on-surface-variant hover:text-primary bg-transparent border-0 p-0 appearance-none cursor-pointer">
+                  ← Back to your next step
+                </button>
+              </div>
+            )}
+          </div>
+        )
+      })()}
+
+      <div className="flex flex-wrap gap-2">
+        {b?.step_contract && ['signed','client_signed','complete'].includes(b.step_contract) && (
+          <Link href="/contract" className={quiet}>View Contract</Link>
+        )}
+        {b?.step_inquiry === 'complete' && (
+          <Link href="/inquiry/view" className={quiet}>View Inquiry</Link>
+        )}
+        {eventDone && (
+          <Link href="/review" className="flex-1 min-w-[140px] text-center px-space-md py-space-sm font-label-sm text-label-sm uppercase tracking-wider no-underline bg-[#EFE3C8] text-[#6B5321] border border-solid border-[#C8A96E]">
+            Leave a Review ⭐
+          </Link>
+        )}
+        <Link href="/policy" className={quiet}>Service Policy</Link>
+      </div>
+
+      {isGarrett && (
+        <div className="mt-space-md p-space-md border border-solid border-tertiary/40 bg-[#D6F0F2]">
+          <p className="font-label-sm text-[9px] uppercase tracking-widest text-[#0B5F66] mb-2">Dev Access</p>
+          <div className="flex flex-wrap gap-1.5">
+            {[
+              { label: 'Inquiry', href: '/inquiry' },
+              { label: 'Contract', href: '/contract' },
+              { label: 'Planning', href: '/planning' },
+              { label: 'Final Pay', href: '/contract/final-payment' },
+              { label: 'Admin', href: '/admin' },
+            ].map(({ label, href }) => (
+              <Link key={href} href={href} className="px-3 py-1.5 border border-solid border-[#0B5F66]/30 bg-surface text-[#0B5F66] font-label-sm text-label-sm uppercase tracking-wider no-underline">
+                {label}
+              </Link>
+            ))}
+          </div>
+        </div>
+      )}
+
+      <p className="text-center mt-space-xl font-body-sm text-body-sm text-on-surface-variant">
+        Questions? <a href="mailto:garrett@pescaderomusic.com" className="text-secondary">garrett@pescaderomusic.com</a> · <span className="whitespace-nowrap">(210) 727-9328</span>
+      </p>
     </div>
   )
 }

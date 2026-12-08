@@ -14,15 +14,12 @@ export default async function DashboardLayout({ children }: { children: React.Re
     .single()
 
   return (
-    <div style={{
-      minHeight: '100vh',
-      background: 'linear-gradient(160deg, #07111A 0%, #0D1E2B 100%)',
-    }}>
+    <div style={{ minHeight: '100vh', background: '#F5EFE0', color: '#07111A' }}>
       <DashboardNav
         userName={profile?.full_name || user.email || ''}
         userInitials={getInitials(profile?.full_name || user.email || '')}
       />
-      <main style={{ maxWidth: 860, margin: '0 auto', padding: '36px 24px 80px' }}>
+      <main style={{ maxWidth: 860, margin: '0 auto', padding: '24px 16px 64px' }}>
         {children}
       </main>
     </div>

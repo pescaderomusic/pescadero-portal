@@ -5,6 +5,7 @@ import { createClient } from '@/lib/supabase/client'
 import Link from 'next/link'
 import { LOGO_SRC, BRAND_NAME, BRAND_TAGLINE, BRAND_EMAIL } from '@/lib/brand'
 
+import { L } from '@/lib/litho'
 const NAVY  = '#07111A'
 const RED   = '#C8202A'
 const BLUE     = '#44BEC7'
@@ -39,8 +40,8 @@ export default function ReceiptPage() {
   }, [router])
 
   if (loading) return (
-    <div style={{ minHeight: '100vh', background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <p style={{ color: 'rgba(245,239,224,0.5)', fontFamily: BODY }}>Loading…</p>
+    <div style={{ minHeight: '100vh', background: L.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <p style={{ color: L.ink2, fontFamily: BODY }}>Loading…</p>
     </div>
   )
 
@@ -64,7 +65,7 @@ export default function ReceiptPage() {
   return (
     <div style={{
       minHeight: '100vh',
-      background: `linear-gradient(160deg, ${NAVY} 0%, #0D1E2B 100%)`,
+      background: L.cream,
       padding: '40px 24px',
       fontFamily: BODY,
     }}>
@@ -80,7 +81,7 @@ export default function ReceiptPage() {
         {/* Back nav */}
         <Link href="/dashboard" className="no-print" style={{
           display: 'inline-flex', alignItems: 'center', gap: 6,
-          color: 'rgba(255,255,255,0.4)', textDecoration: 'none',
+          color: 'rgba(7,17,26,0.7)', textDecoration: 'none',
           fontSize: 12, marginBottom: 28,
         }}>
           ← Back to Dashboard
@@ -99,51 +100,51 @@ export default function ReceiptPage() {
               style={{ width: 52, height: 52, objectFit: 'contain', filter: 'drop-shadow(0 0 8px rgba(200,32,42,0.35))' }}
             />
             <div>
-              <p style={{ margin: 0, fontSize: 17, fontWeight: 700, color: CREAM, letterSpacing: '0.5px', fontFamily: BODY }}>
+              <p style={{ margin: 0, fontSize: 17, fontWeight: 700, color: L.ink, letterSpacing: '0.5px', fontFamily: BODY }}>
                 {BRAND_NAME}
               </p>
-              <p style={{ margin: 0, fontSize: 11, color: 'rgba(68,190,199,0.7)', fontFamily: DISPLAY, fontStyle: 'italic' }}>
+              <p style={{ margin: 0, fontSize: 11, color: 'rgba(68,190,199,0.7)', fontFamily: L.serif, fontStyle: 'italic' }}>
                 {BRAND_TAGLINE}
               </p>
             </div>
           </div>
           <div style={{ textAlign: 'right' }}>
-            <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.4)', fontFamily: BODY }}>
+            <p style={{ margin: 0, fontSize: 11, color: 'rgba(7,17,26,0.7)', fontFamily: BODY }}>
               {BRAND_EMAIL}
             </p>
-            <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.3)', fontFamily: BODY }}>
-              Prepared for: <span style={{ color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>{fullName}</span>
+            <p style={{ margin: 0, fontSize: 11, color: 'rgba(7,17,26,0.6)', fontFamily: BODY }}>
+              Prepared for: <span style={{ color: L.ink2, fontWeight: 600 }}>{fullName}</span>
             </p>
           </div>
         </div>
 
         {/* Receipt card */}
         <div style={{
-          background: 'rgba(255,255,255,0.04)',
+          background: 'rgba(7,17,26,0.04)',
           border: '1px solid rgba(68,190,199,0.2)',
-          borderRadius: 16, overflow: 'hidden',
+          overflow: 'hidden',
         }}>
           {/* Header */}
           <div style={{
-            background: 'linear-gradient(135deg, rgba(68,190,199,0.12) 0%, rgba(13,27,42,0) 100%)',
+            background: L.cream,
             borderBottom: '1px solid rgba(68,190,199,0.15)',
             padding: '32px 36px',
             display: 'flex', alignItems: 'flex-start', justifyContent: 'space-between',
           }}>
             <div>
-              <p style={{ margin: '0 0 6px', fontSize: 10, letterSpacing: '3px', textTransform: 'uppercase', color: BLUE, fontWeight: 600 }}>
+              <p style={{ margin: '0 0 6px', fontSize: 11, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: L.label, color: RED, fontWeight: 600 }}>
                 Payment Receipt
               </p>
-              <h1 style={{ margin: '0 0 4px', fontFamily: DISPLAY, fontStyle: 'italic', fontSize: 26, color: CREAM }}>
+              <h1 style={{ margin: '0 0 4px', fontFamily: L.serif, fontSize: 26, color: L.ink }}>
                 {depositPaid ? 'Deposit Confirmed' : 'Payment Summary'}
               </h1>
-              <p style={{ margin: 0, fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{receiptNum}</p>
+              <p style={{ margin: 0, fontSize: 12, color: 'rgba(7,17,26,0.7)' }}>{receiptNum}</p>
             </div>
             <div style={{
               width: 52, height: 52, borderRadius: '50%',
-              background: depositPaid ? 'rgba(68,190,199,0.15)' : 'rgba(255,255,255,0.06)',
+              background: depositPaid ? 'rgba(68,190,199,0.15)' : 'rgba(7,17,26,0.14)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              fontSize: 22, color: depositPaid ? BLUE : 'rgba(255,255,255,0.3)',
+              fontSize: 22, color: depositPaid ? BLUE : 'rgba(7,17,26,0.35)',
               fontWeight: 700,
             }}>
               {depositPaid ? '✓' : '…'}
@@ -155,26 +156,26 @@ export default function ReceiptPage() {
 
             {/* Billed to */}
             <div style={{ marginBottom: 28 }}>
-              <p style={{ margin: '0 0 4px', fontSize: 10, color: 'rgba(255,255,255,0.3)', textTransform: 'uppercase', letterSpacing: '1px' }}>Billed to</p>
-              <p style={{ margin: 0, fontSize: 14, color: CREAM, fontWeight: 600 }}>{fullName}</p>
-              <p style={{ margin: 0, fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{userEmail}</p>
+              <p style={{ margin: '0 0 4px', fontSize: 11, color: 'rgba(7,17,26,0.6)', textTransform: 'uppercase', fontFamily: L.label, letterSpacing: '0.16em' }}>Billed to</p>
+              <p style={{ margin: 0, fontSize: 14, color: L.ink, fontWeight: 600 }}>{fullName}</p>
+              <p style={{ margin: 0, fontSize: 12, color: 'rgba(7,17,26,0.7)' }}>{userEmail}</p>
             </div>
 
             {/* Line item */}
-            <div style={{ borderTop: '1px solid rgba(255,255,255,0.07)', paddingTop: 20, marginBottom: 20 }}>
+            <div style={{ borderTop: '1px solid rgba(7,17,26,0.14)', paddingTop: 20, marginBottom: 20 }}>
               <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
                 <div>
-                  <p style={{ margin: '0 0 2px', fontSize: 13, color: CREAM, fontWeight: 600 }}>
+                  <p style={{ margin: '0 0 2px', fontSize: 13, color: L.ink, fontWeight: 600 }}>
                     Deposit — Non-Refundable
                   </p>
-                  <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>
+                  <p style={{ margin: 0, fontSize: 11, color: 'rgba(7,17,26,0.7)' }}>
                     {contract?.event_type || 'Live Sound Service'} · {eventDate}
                   </p>
                   {contract?.venue_name && (
-                    <p style={{ margin: '2px 0 0', fontSize: 11, color: 'rgba(255,255,255,0.3)' }}>{contract.venue_name}</p>
+                    <p style={{ margin: '2px 0 0', fontSize: 11, color: 'rgba(7,17,26,0.6)' }}>{contract.venue_name}</p>
                   )}
                 </div>
-                <span style={{ fontSize: 18, fontWeight: 700, color: depositPaid ? BLUE : 'white' }}>
+                <span style={{ fontSize: 18, fontWeight: 700, color: L.ink }}>
                   ${depositAmt}
                 </span>
               </div>
@@ -182,12 +183,12 @@ export default function ReceiptPage() {
 
             {/* Total */}
             <div style={{
-              borderTop: '1px solid rgba(255,255,255,0.07)',
+              borderTop: '1px solid rgba(7,17,26,0.14)',
               paddingTop: 16, marginBottom: 28,
               display: 'flex', justifyContent: 'space-between', alignItems: 'center',
             }}>
-              <span style={{ fontSize: 13, color: 'rgba(255,255,255,0.6)', fontWeight: 600 }}>Total Paid</span>
-              <span style={{ fontSize: 22, fontWeight: 700, color: depositPaid ? BLUE : 'white' }}>
+              <span style={{ fontSize: 13, color: L.ink2, fontWeight: 600 }}>Total Paid</span>
+              <span style={{ fontSize: 22, fontWeight: 700, color: L.ink }}>
                 ${depositAmt}.00
               </span>
             </div>
@@ -197,13 +198,13 @@ export default function ReceiptPage() {
               <div style={{
                 background: 'rgba(68,190,199,0.08)',
                 border: '1px solid rgba(68,190,199,0.2)',
-                borderRadius: 10, padding: '14px 18px',
+                padding: '14px 18px',
                 display: 'flex', alignItems: 'center', gap: 12, marginBottom: 28,
               }}>
                 <span style={{ fontSize: 18 }}>🎉</span>
                 <div>
-                  <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: BLUE }}>Payment Received</p>
-                  <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.5)' }}>
+                  <p style={{ margin: 0, fontSize: 12, fontWeight: 700, color: L.tealInk }}>Payment Received</p>
+                  <p style={{ margin: 0, fontSize: 11, color: L.ink2 }}>
                     Processed on {paidAtStr} via Stripe
                   </p>
                 </div>
@@ -213,20 +214,20 @@ export default function ReceiptPage() {
             {/* Remaining balance */}
             {finalAmt > 0 && (
               <div style={{
-                background: 'rgba(255,255,255,0.03)',
-                border: '1px solid rgba(255,255,255,0.07)',
-                borderRadius: 10, padding: '14px 18px', marginBottom: 28,
+                background: 'rgba(7,17,26,0.04)',
+                border: '1px solid rgba(7,17,26,0.14)',
+                padding: '14px 18px', marginBottom: 28,
               }}>
                 <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center' }}>
                   <div>
-                    <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: 'rgba(255,255,255,0.7)' }}>Remaining Balance</p>
-                    <p style={{ margin: 0, fontSize: 11, color: 'rgba(255,255,255,0.4)' }}>
+                    <p style={{ margin: 0, fontSize: 12, fontWeight: 600, color: L.ink2 }}>Remaining Balance</p>
+                    <p style={{ margin: 0, fontSize: 11, color: 'rgba(7,17,26,0.7)' }}>
                       Due {contract?.final_payment_due
                         ? new Date(contract.final_payment_due + 'T12:00:00').toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })
                         : '7 days before your event'}
                     </p>
                   </div>
-                  <span style={{ fontSize: 16, fontWeight: 700, color: 'rgba(255,255,255,0.6)' }}>
+                  <span style={{ fontSize: 16, fontWeight: 700, color: L.ink2 }}>
                     ${finalAmt}
                   </span>
                 </div>
@@ -238,18 +239,15 @@ export default function ReceiptPage() {
               <button
                 onClick={() => window.print()}
                 style={{
-                  padding: '11px 24px', borderRadius: 8,
-                  border: '1px solid rgba(68,190,199,0.3)',
-                  background: 'transparent', color: BLUE, fontSize: 12, fontWeight: 700,
+                  padding: '11px 24px', border: '1px solid rgba(68,190,199,0.3)',
+                  background: 'transparent', color: L.tealInk, fontSize: 12, fontWeight: 700,
                   cursor: 'pointer', fontFamily: BODY,
                 }}
               >
                 🖨 Print / Save PDF
               </button>
-              <Link href="/dashboard" style={{
-                padding: '11px 24px', borderRadius: 8,
-                background: RED, color: CREAM, fontSize: 12, fontWeight: 700,
-                textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
+              <Link href="/dashboard" style={{ fontFamily: L.label, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', boxShadow: `3px 3px 0 ${L.ink}`,
+                padding: '11px 24px', background: RED, color: L.cream, fontSize: 12, textDecoration: 'none', display: 'inline-flex', alignItems: 'center',
               }}>
                 Back to Dashboard →
               </Link>
@@ -258,14 +256,14 @@ export default function ReceiptPage() {
 
           {/* Footer */}
           <div style={{
-            borderTop: '1px solid rgba(255,255,255,0.05)',
+            borderTop: '1px solid rgba(7,17,26,0.14)',
             padding: '16px 36px',
             display: 'flex', justifyContent: 'space-between', alignItems: 'center',
           }}>
-            <p style={{ margin: 0, fontSize: 10, color: 'rgba(255,255,255,0.2)', fontStyle: 'italic' }}>
+            <p style={{ margin: 0, fontSize: 10, color: 'rgba(7,17,26,0.5)', fontStyle: 'italic' }}>
               Pescadero Music · Your day. Your music. Our sound.
             </p>
-            <p style={{ margin: 0, fontSize: 10, color: 'rgba(255,255,255,0.2)' }}>
+            <p style={{ margin: 0, fontSize: 10, color: 'rgba(7,17,26,0.5)' }}>
               garrett@pescaderomusic.com
             </p>
           </div>

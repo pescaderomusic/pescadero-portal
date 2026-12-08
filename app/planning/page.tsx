@@ -3,6 +3,7 @@ import { useState, useEffect } from 'react'
 import { useRouter } from 'next/navigation'
 import { createClient } from '@/lib/supabase/client'
 
+import { L } from '@/lib/litho'
 const NAVY = '#07111A'
 const BLUE = '#44BEC7'
 const RED      = '#C8202A'
@@ -13,8 +14,7 @@ const BODY     = "'inter', system-ui, sans-serif"
 const WORDMARK = "'RetroFloral', 'Barlow Condensed', sans-serif"
 
 const inputStyle: React.CSSProperties = {
-  width: '100%', padding: '10px 13px', borderRadius: 8,
-  border: '1.5px solid #DDD3BC', background: '#fff',
+  width: '100%', padding: '10px 13px', border: '1.5px solid #DDD3BC', background: '#fff',
   color: '#1A2D3F', fontSize: 14, fontFamily: 'inherit',
   outline: 'none', boxSizing: 'border-box',
 }
@@ -192,20 +192,20 @@ export default function PlanningPage() {
   }
 
   if (loading) return (
-    <div style={{ minHeight: '100vh', background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
-      <p style={{ color: 'rgba(245,239,224,0.4)', fontFamily: BODY }}>Loading…</p>
+    <div style={{ minHeight: '100vh', background: L.cream, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+      <p style={{ color: 'rgba(7,17,26,0.7)', fontFamily: BODY }}>Loading…</p>
     </div>
   )
 
   if (submitted) return (
-    <div style={{ minHeight: '100vh', background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: BODY }}>
+    <div style={{ minHeight: '100vh', background: L.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: BODY }}>
       <div style={{ textAlign: 'center', padding: '40px 24px' }}>
-        <div style={{ width: 72, height: 72, borderRadius: '50%', background: 'linear-gradient(135deg, #44BEC7, #37A8B0)', display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 30px rgba(68,190,199,0.35)' }}>
+        <div style={{ width: 72, height: 72, borderRadius: '50%', background: L.ink, display: 'flex', alignItems: 'center', justifyContent: 'center', margin: '0 auto 24px', boxShadow: '0 8px 30px rgba(68,190,199,0.35)' }}>
           <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="#fff" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
         </div>
-        <h2 style={{ margin: '0 0 12px', fontFamily: DISPLAY, fontSize: 28, fontWeight: 300, color: CREAM }}>Planning Form Submitted!</h2>
-        <p style={{ margin: '0 0 24px', fontSize: 14, color: 'rgba(255,255,255,0.5)', lineHeight: 1.7 }}>Garrett has everything he needs. Your final payment window will open soon.</p>
-        <button onClick={() => router.push('/dashboard')} style={{ padding: '12px 28px', borderRadius: 9, background: RED, color: 'white', border: 'none', fontSize: 13, fontFamily: UI_FONT, letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500, cursor: 'pointer' }}>
+        <h2 style={{ margin: '0 0 12px', fontFamily: L.serif, fontSize: 28, fontWeight: 300, color: L.ink }}>Planning Form Submitted!</h2>
+        <p style={{ margin: '0 0 24px', fontSize: 14, color: L.ink2, lineHeight: 1.7 }}>Garrett has everything he needs. Your final payment window will open soon.</p>
+        <button onClick={() => router.push('/dashboard')} style={{ fontFamily: L.label, fontWeight: 500, letterSpacing: '0.14em', textTransform: 'uppercase', boxShadow: `3px 3px 0 ${L.ink}`, padding: '12px 28px', background: RED, color: L.cream, border: 'none', fontSize: 13, cursor: 'pointer' }}>
           Back to Dashboard →
         </button>
       </div>
@@ -215,10 +215,10 @@ export default function PlanningPage() {
   const GARRETT_ID = '14d81e15-efb6-4a6a-904b-91f9c48899df'
   const isGarrett = booking?.client_id === GARRETT_ID
   if (!isGarrett && (!booking || booking.step_planning === 'locked')) return (
-    <div style={{ minHeight: '100vh', background: NAVY, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: BODY }}>
+    <div style={{ minHeight: '100vh', background: L.cream, display: 'flex', alignItems: 'center', justifyContent: 'center', fontFamily: BODY }}>
       <div style={{ textAlign: 'center', padding: '40px 24px' }}>
-        <p style={{ fontSize: 14, color: 'rgba(255,255,255,0.4)', marginBottom: 20 }}>Your planning form isn't available yet. Garrett will send it after your deposit is confirmed.</p>
-        <button onClick={() => router.push('/dashboard')} style={{ padding: '10px 24px', borderRadius: 8, background: 'rgba(245,239,224,0.06)', color: 'rgba(245,239,224,0.45)', border: 'none', fontSize: 12, fontFamily: UI_FONT, letterSpacing: '1.5px', textTransform: 'uppercase', cursor: 'pointer' }}>← Back to Dashboard</button>
+        <p style={{ fontSize: 14, color: 'rgba(7,17,26,0.7)', marginBottom: 20 }}>Your planning form isn't available yet. Garrett will send it after your deposit is confirmed.</p>
+        <button onClick={() => router.push('/dashboard')} style={{ padding: '10px 24px', background: 'rgba(7,17,26,0.054)', color: 'rgba(7,17,26,0.75)', border: 'none', fontSize: 12, fontFamily: L.label, letterSpacing: '0.16em', textTransform: 'uppercase', cursor: 'pointer' }}>← Back to Dashboard</button>
       </div>
     </div>
   )
@@ -240,33 +240,32 @@ export default function PlanningPage() {
       `}</style>
 
       {/* Nav */}
-      <div className="no-print" style={{ background: NAVY, padding: '0 16px', height: 52, display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
-        <button onClick={async () => { await saveDraft(); router.push('/dashboard') }} style={{ background: 'none', border: 'none', color: 'rgba(245,239,224,0.4)', fontSize: 12, fontFamily: UI_FONT, letterSpacing: '1.5px', textTransform: 'uppercase', cursor: 'pointer' }}>← Save & Exit</button>
-        <span style={{ fontFamily: WORDMARK, fontSize: 13, letterSpacing: '3px', textTransform: 'uppercase', color: CREAM }}>Pescadero Music</span>
-        <button onClick={() => window.print()} style={{ background: 'none', border: '1px solid rgba(68,190,199,0.4)', borderRadius: 6, color: BLUE, fontSize: 11, fontFamily: UI_FONT, letterSpacing: '1.5px', padding: '5px 12px', cursor: 'pointer' }}>🖨 Print</button>
+      <div className="no-print" style={{ background: L.cream, borderBottom: `2px solid ${L.ink}`, padding: '0 16px', height: 60, display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 10, position: 'sticky', top: 0, zIndex: 50 }}>
+        <button onClick={async () => { await saveDraft(); router.push('/dashboard') }} style={{ background: 'none', border: 'none', color: 'rgba(7,17,26,0.7)', fontSize: 12, fontFamily: L.label, letterSpacing: '0.16em', textTransform: 'uppercase', cursor: 'pointer' }}>← Save & Exit</button>
+        <span style={{ fontFamily: L.serif, fontSize: 19, color: L.ink }}>Pescadero Music</span>
+        <button onClick={() => window.print()} style={{ background: 'none', border: '1px solid rgba(68,190,199,0.4)', color: L.tealInk, fontSize: 11, fontFamily: UI_FONT, letterSpacing: '1.5px', padding: '5px 12px', cursor: 'pointer' }}>🖨 Print</button>
       </div>
 
       <div className="pf-outer-padding" style={{ maxWidth: 780, margin: '0 auto', padding: '28px 16px 80px' }}>
-        <div style={{ background: 'white', borderRadius: 12, overflow: 'hidden', boxShadow: '0 2px 20px rgba(0,0,0,0.08)' }}>
+        <div style={{ background: 'white', overflow: 'hidden', border: `2px solid ${L.ink}`, boxShadow: `6px 6px 0 ${L.ink}` }}>
 
           {/* Header */}
-          <div className="pf-header-padding" style={{ background: NAVY, padding: '24px 28px' }}>
+          <div className="pf-header-padding" style={{ background: L.cream, borderBottom: `2px solid ${L.ink}`, padding: '24px 28px' }}>
             <div className="pf-header-row" style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
               <div>
-                <p style={{ margin: '0 0 2px', fontFamily: WORDMARK, fontSize: 16, letterSpacing: '3px', textTransform: 'uppercase', color: CREAM }}>Pescadero Music</p>
-                <p style={{ margin: 0, fontSize: 12, color: BLUE }}>Event Planning Form</p>
+                <p style={{ margin: '0 0 2px', fontFamily: L.serif, fontSize: 22, color: L.ink }}>Pescadero Music</p>
+                <p style={{ margin: 0, fontSize: 12, color: L.tealInk }}>Event Planning Form</p>
               </div>
               <div className="pf-header-right" style={{ textAlign: 'right' }}>
-                {eventDate && <p style={{ margin: '0 0 2px', fontSize: 13, color: 'rgba(255,255,255,0.7)', fontWeight: 600 }}>{eventDate}</p>}
-                {booking.venue_name && <p style={{ margin: 0, fontSize: 12, color: 'rgba(255,255,255,0.4)' }}>{booking.venue_name}</p>}
+                {eventDate && <p style={{ margin: '0 0 2px', fontSize: 13, color: L.ink2, fontWeight: 600 }}>{eventDate}</p>}
+                {booking.venue_name && <p style={{ margin: 0, fontSize: 12, color: 'rgba(7,17,26,0.7)' }}>{booking.venue_name}</p>}
               </div>
             </div>
           </div>
-          <div style={{ height: 3, background: `linear-gradient(90deg, ${BLUE}, ${RED})` }} />
 
           <div className="pf-doc-padding" style={{ padding: '28px 28px' }}>
 
-            {error && <div style={{ padding: '10px 14px', borderRadius: 8, background: 'rgba(200,32,42,0.08)', border: '1px solid rgba(200,32,42,0.2)', color: RED, fontSize: 13, marginBottom: 24 }}>{error}</div>}
+            {error && <div style={{ padding: '10px 14px', background: 'rgba(200,32,42,0.08)', border: '1px solid rgba(200,32,42,0.2)', color: RED, fontSize: 13, marginBottom: 24 }}>{error}</div>}
 
             {/* Day-of Contact */}
             <Section title="Day-of Contact" subtitle="Who should Garrett coordinate with on the day of the event?">
@@ -305,8 +304,8 @@ export default function PlanningPage() {
             {/* Itinerary */}
             <Section title="Event Itinerary" subtitle="List the timeline of events. Use the description for exact timing cues, announcements, or MC script prompts.">
               <div className="pf-itinerary-row" style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: '0 12px', marginBottom: 8 }}>
-                <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', color: '#8A9EAA' }}>Time</span>
-                <span style={{ fontSize: 10, fontWeight: 700, letterSpacing: '1px', textTransform: 'uppercase', color: '#8A9EAA' }}>Description / MC Cue</span>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: L.label, color: '#8A9EAA' }}>Time</span>
+                <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: '0.16em', textTransform: 'uppercase', fontFamily: L.label, color: '#8A9EAA' }}>Description / MC Cue</span>
               </div>
               {itinerary.map((row, i) => (
                 <div key={i} className="pf-itinerary-row" style={{ display: 'grid', gridTemplateColumns: '110px 1fr', gap: '0 12px', marginBottom: 10 }}>
@@ -324,7 +323,7 @@ export default function PlanningPage() {
                   />
                 </div>
               ))}
-              <button className="no-print" onClick={addRow} style={{ background: 'none', border: '1px dashed #DDD3BC', borderRadius: 7, color: '#8A9EAA', fontSize: 11, fontFamily: UI_FONT, letterSpacing: '1.5px', textTransform: 'uppercase', padding: '7px 16px', cursor: 'pointer', marginTop: 4 }}>
+              <button className="no-print" onClick={addRow} style={{ background: 'none', border: '1px dashed #DDD3BC', color: '#8A9EAA', fontSize: 11, fontFamily: L.label, letterSpacing: '0.16em', textTransform: 'uppercase', padding: '7px 16px', cursor: 'pointer', marginTop: 4 }}>
                 + Add Row
               </button>
             </Section>
@@ -359,7 +358,7 @@ export default function PlanningPage() {
 
             {/* Submit */}
             <div className="no-print" style={{ marginTop: 32, paddingTop: 24, borderTop: '1px solid #EAE0CC' }}>
-              <button onClick={handleSubmit} disabled={saving} style={{ width: '100%', padding: '14px 36px', borderRadius: 10, background: saving ? 'rgba(200,32,42,0.5)' : RED, color: 'white', border: 'none', fontSize: 13, fontFamily: UI_FONT, letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500, cursor: saving ? 'not-allowed' : 'pointer', boxShadow: saving ? 'none' : '0 4px 20px rgba(200,32,42,0.3)' }}>
+              <button onClick={handleSubmit} disabled={saving} style={{ width: '100%', padding: '14px 36px', background: saving ? 'rgba(200,32,42,0.5)' : RED, color: L.ink, border: 'none', fontSize: 13, fontFamily: UI_FONT, letterSpacing: '2px', textTransform: 'uppercase', fontWeight: 500, cursor: saving ? 'not-allowed' : 'pointer', boxShadow: `3px 3px 0 ${L.ink}`}}>
                 {saving ? 'Submitting…' : 'Submit Planning Form →'}
               </button>
             </div>
@@ -383,7 +382,7 @@ function Section({ title, subtitle, children }: { title: string; subtitle: strin
   return (
     <div style={{ marginBottom: 32 }}>
       <div style={{ marginBottom: 14, paddingBottom: 8, borderBottom: '2px solid #EAE0CC' }}>
-        <h3 style={{ margin: '0 0 3px', fontFamily: UI_FONT, fontSize: 14, fontWeight: 500, letterSpacing: '1.5px', textTransform: 'uppercase', color: '#07111A' }}>{title}</h3>
+        <h3 style={{ margin: '0 0 3px', fontFamily: L.label, fontSize: 14, fontWeight: 500, letterSpacing: '0.16em', textTransform: 'uppercase', color: '#07111A' }}>{title}</h3>
         <p style={{ margin: 0, fontSize: 12, color: '#8A9EAA', lineHeight: 1.5 }}>{subtitle}</p>
       </div>
       {children}
