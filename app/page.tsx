@@ -575,6 +575,7 @@ export default function HomePage() {
                   <div className="flex justify-between items-start pb-space-sm mb-space-md">
                     <div>
                       <h3 className="font-headline-sm text-headline-sm text-primary">Dance DJ</h3>
+                      <span className="font-label-sm text-label-sm uppercase tracking-widest text-on-surface-variant">One room · reception or party</span>
                     </div>
                   </div>
                   <div className="mb-space-lg">
@@ -584,11 +585,11 @@ export default function HomePage() {
                     </span>
                   </div>
                   <p className="font-body-sm text-body-sm text-on-surface-variant mb-space-md">
-                    One sound system. Up to 3 hours of DJ service — perfect for receptions, parties, grand openings, and
-                    corporate events.
+                    One complete DJ setup in one space: sound, lights, and mics for your reception, party, or corporate
+                    event.
                   </p>
                   <ul className="space-y-space-sm font-body-sm text-body-sm text-on-surface mb-space-md">
-                    {['Up to 3 hours', 'One pro sound system', 'DJ-curated or custom playlist', 'One wireless mic + one wired mic'].map((f) => (
+                    {['Up to 3 hours', 'Pro sound system', 'Dance floor lighting', 'Wireless + wired mic for MC and toasts', 'DJ-curated or custom playlist'].map((f) => (
                       <li className="flex items-center gap-space-xs" key={f}>
                         <span className="material-symbols-outlined text-secondary text-[18px]">check</span>
                         <span>{f}</span>
@@ -616,6 +617,7 @@ export default function HomePage() {
                   <div className="flex justify-between items-start pb-space-sm mb-space-md">
                     <div>
                       <h3 className="font-headline-sm text-headline-sm text-surface">Full-Service Sound</h3>
+                      <span className="font-label-sm text-label-sm uppercase tracking-widest text-surface-variant">Two spaces · ceremony + reception</span>
                     </div>
                   </div>
                   <div className="mb-space-lg">
@@ -625,17 +627,11 @@ export default function HomePage() {
                     </span>
                   </div>
                   <p className="font-body-sm text-body-sm text-surface-container max-w-sm mb-space-md">
-                    Two independent sound systems — one for ceremony or speeches, one for the dance floor. The complete
-                    wedding package.
+                    Everything in Dance DJ, plus a second independent sound system for a separate space, usually your
+                    ceremony or a cocktail hour in another room.
                   </p>
                   <ul className="space-y-space-sm font-body-sm text-body-sm text-surface mb-space-md">
-                    {[
-                      'Up to 3 hours',
-                      'Two independent sound systems',
-                      'Ceremony & cocktail hour sound',
-                      'One wireless mic + one wired mic',
-                      'DJ-curated or custom playlist',
-                    ].map((f) => (
+                    {['Everything in Dance DJ', 'Second independent sound system', 'Ceremony music: prelude, processional, recessional', 'Officiant and vows on the ceremony speakers', 'Cocktail hour or second room covered'].map((f) => (
                       <li className="flex items-center gap-space-xs" key={f}>
                         <span className="material-symbols-outlined text-secondary-fixed text-[18px]">check</span>
                         <span>{f}</span>

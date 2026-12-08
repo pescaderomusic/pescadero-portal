@@ -611,8 +611,8 @@ function InquiryWizard() {
                 {eventType === 'wedding' && (
                   <div className="flex flex-col gap-space-sm mb-space-md">
                     {[
-                      { val: 'Dance DJ - $599', name: 'Dance DJ', price: '$599', desc: 'One sound system. Up to 3 hours — reception, party, or grand opening.', features: ['Up to 3 hours', 'One pro sound system', 'DJ-curated or custom playlist', 'One wireless mic + one wired mic'] },
-                      { val: 'Full-Service Sound - $749', name: 'Full-Service Sound', price: '$749', desc: 'Two independent sound systems — ceremony/speeches + dance floor.', features: ['Up to 3 hours', 'Two independent sound systems', 'Ceremony & cocktail hour sound', 'One wireless mic + one wired mic', 'DJ-curated or custom playlist'], popular: true },
+                      { val: 'Dance DJ - $599', name: 'Dance DJ', price: '$599', desc: 'One room. A complete DJ setup for your reception: sound, lights, and mics.', features: ['Up to 3 hours', 'Pro sound system', 'Dance floor lighting', 'Wireless + wired mic for MC and toasts', 'DJ-curated or custom playlist'] },
+                      { val: 'Full-Service Sound - $749', name: 'Full-Service Sound', price: '$749', desc: 'Two spaces. Everything in Dance DJ, plus a second sound system for your ceremony or a cocktail hour in another room.', features: ['Everything in Dance DJ', 'Second independent sound system', 'Ceremony music: prelude, processional, recessional', 'Officiant and vows on the ceremony speakers', 'Cocktail hour or second room covered'], popular: true },
                     ].map((p) => (
                       <label key={p.val} className={`flex gap-3 items-start bg-white border-2 p-space-md cursor-pointer transition-all ${form.weddingPackage === p.val ? 'border-secondary shadow-[4px_4px_0px_0px_#C8202A]' : 'border-primary/15'}`}>
                         <input type="radio" className="mt-1 accent-secondary shrink-0" checked={form.weddingPackage === p.val} onChange={() => set('weddingPackage', p.val)} />
@@ -641,7 +641,7 @@ function InquiryWizard() {
                       <span className="font-headline-sm text-headline-sm text-secondary">$599</span>
                     </div>
                     <p className="font-body-sm text-body-sm text-on-surface-variant mb-2">One sound system. Up to 3 hours. Perfect for parties, grand openings, and corporate events.</p>
-                    {['Up to 3 hours', 'One pro sound system', 'DJ-curated or custom playlist', 'One wireless mic + one wired mic'].map((f) => (
+                    {['Up to 3 hours', 'Pro sound system', 'Dance floor lighting', 'Wireless + wired mic for MC and toasts', 'DJ-curated or custom playlist'].map((f) => (
                       <span key={f} className="block font-body-sm text-body-sm text-tertiary-fixed-dim">✓ {f}</span>
                     ))}
                     <p className="font-body-sm text-body-sm text-on-surface-variant mt-3 p-2 bg-tertiary/5 border border-tertiary/20">

@@ -83,12 +83,12 @@ export default function PolicyPage() {
           <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(240px, 1fr))', gap: 16, margin: '16px 0' }}>
             {[
               {
-                name: 'Dance DJ', price: '$600',
-                items: ['Up to 4 hours', 'One professional sound system', 'DJ-curated or custom playlist', 'Wired MC microphone', 'Dance floor lighting'],
+                name: 'Dance DJ', price: '$599',
+                items: ['One room: reception or party', 'Up to 3 hours', 'Pro sound system', 'Dance floor lighting', 'Wireless + wired mic for MC and toasts', 'DJ-curated or custom playlist'],
               },
               {
-                name: 'Full-Service Sound', price: '$850', popular: true,
-                items: ['Up to 4 hours', 'Two independent sound systems', 'Ceremony & speech sound', 'Two wireless microphones', 'DJ-curated or custom playlist', 'Dance floor lighting'],
+                name: 'Full-Service Sound', price: '$749', popular: true,
+                items: ['Two spaces: ceremony + reception', 'Everything in Dance DJ', 'Second independent sound system', 'Ceremony music: prelude, processional, recessional', 'Officiant and vows on the ceremony speakers', 'Cocktail hour or second room covered'],
               },
             ].map(pkg => (
               <div key={pkg.name} style={{ background: pkg.popular ? 'rgba(68,190,199,0.06)' : 'rgba(255,255,255,0.03)', border: pkg.popular ? `1px solid rgba(68,190,199,0.3)` : '1px solid rgba(255,255,255,0.08)', borderRadius: 12, padding: 20 }}>
