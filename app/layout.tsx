@@ -2,6 +2,7 @@ import type { Metadata } from 'next'
 import './globals.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL('https://pescaderomusic.com'),
   title: 'Pescadero Music | Professional Wedding Sound & DJ',
   description: 'Professional live sound for weddings, receptions, and events across Utah. Every detail of your day deserves to sound as good as it looks.',
   icons: {
@@ -12,6 +13,15 @@ export const metadata: Metadata = {
     ],
     apple: '/apple-touch-icon.png',
   },
+  // Link previews in texts and social posts show the logo card
+  openGraph: {
+    siteName: 'Pescadero Music',
+    title: 'Pescadero Music',
+    description: 'Professional wedding DJ and live sound across Utah.',
+    images: [{ url: '/og-image.png', width: 1200, height: 630, alt: 'Pescadero Music' }],
+    type: 'website',
+  },
+  twitter: { card: 'summary_large_image', images: ['/og-image.png'] },
 }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -32,6 +32,8 @@ export default function ContractEditorPage({ params }: { params: { clientId: str
   const [sending, setSending] = useState(false)
   const [saved,   setSaved]   = useState(false)
   const [sent,    setSent]    = useState(false)
+  const [texting, setTexting] = useState(false)
+  const [texted,  setTexted]  = useState(false)
   const [error,   setError]   = useState('')
 
   const [packagePrice,   setPackagePrice]   = useState('')
@@ -107,6 +109,43 @@ export default function ContractEditorPage({ params }: { params: { clientId: str
     return true
   }
 
+  // Saves the draft and marks the contract sent. Shared by email and text.
+  const markSent = async () => {
+    const saveOk = await save()
+    if (!saveOk) return false
+    setError('')
+    const supabase = createClient()
+
+    const { error: contractErr } = await supabase.from('contracts').update({ status: 'sent' }).eq('client_id', params.clientId)
+    if (contractErr) { setError('Failed to mark contract as sent: ' + contractErr.message); return false }
+
+    const { error: bookingErr } = await supabase.from('bookings').update({ step_contract: 'sent' }).eq('client_id', params.clientId)
+    if (bookingErr) { setError('Contract marked sent, but the booking step failed to update: ' + bookingErr.message); return false }
+
+    if (inquiry?.id) {
+      await supabase.from('inquiry_submissions').update({ status: 'converted', contract_sent: true }).eq('id', inquiry.id)
+    }
+    return true
+  }
+
+  const textBody = () => {
+    const first = (client?.full_name || '').split(' ')[0] || 'there'
+    const msg = garrettMessage.trim() || `Hi ${first}! Your Pescadero Music service agreement is ready to review and sign.`
+    return `${msg}\n\nFirst time signing in? Tap "Forgot password" to set one.\n\nReview & sign here:\nhttps://pescaderomusic.com/contract`
+  }
+
+  const textToClient = async () => {
+    const phone = (inquiry?.phone || client?.phone || '').replace(/[^\d+]/g, '')
+    if (!phone) { setError('No phone number on file for this client.'); return }
+    setTexting(true)
+    const ok = await markSent()
+    setTexting(false)
+    if (!ok) return
+    setTexted(true)
+    const isApple = /iPhone|iPad|iPod|Macintosh/.test(navigator.userAgent)
+    window.location.href = `sms:${phone}${isApple ? '&' : '?'}body=${encodeURIComponent(textBody())}`
+  }
+
   const sendToClient = async () => {
     const saveOk = await save()
     if (!saveOk) return
@@ -148,6 +187,8 @@ export default function ContractEditorPage({ params }: { params: { clientId: str
     </div>
   )
 
+  const prefersText = /text|sms|phone|call/i.test(inquiry?.preferred_contact || '')
+
   const eventDate = booking?.event_date
     ? new Date(booking.event_date + 'T12:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })
     : 'Date TBD'
@@ -158,17 +199,20 @@ export default function ContractEditorPage({ params }: { params: { clientId: str
   return (
     <div style={{ minHeight: '100vh', background: NAVY, fontFamily: 'Poppins, sans-serif', color: 'white' }}>
 
-      <div style={{ background: 'rgba(0,0,0,0.2)', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '14px 28px', display: 'flex', alignItems: 'center', justifyContent: 'space-between' }}>
+      <div style={{ background: 'rgba(0,0,0,0.2)', borderBottom: '1px solid rgba(255,255,255,0.06)', padding: '14px 20px', display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 10 }}>
         <button onClick={() => router.push(`/admin/client/${params.clientId}`)} style={{ background: 'none', border: 'none', color: 'rgba(255,255,255,0.3)', fontSize: 13, cursor: 'pointer', fontFamily: 'inherit' }}>
           ← {client?.full_name}
         </button>
         <span style={{ fontSize: 13, fontWeight: 600, color: 'rgba(255,255,255,0.5)' }}>Contract Editor</span>
-        <div style={{ display: 'flex', gap: 10 }}>
+        <div style={{ display: 'flex', gap: 8, flexWrap: 'wrap' }}>
           <button onClick={save} disabled={saving} style={{ padding: '8px 18px', borderRadius: 7, border: '1px solid rgba(255,255,255,0.15)', background: 'transparent', color: saved ? GREEN : 'rgba(255,255,255,0.55)', fontSize: 12, fontWeight: 700, cursor: 'pointer', fontFamily: 'inherit' }}>
             {saving ? 'Saving…' : saved ? '✓ Saved' : 'Save Draft'}
           </button>
-          <button onClick={sendToClient} disabled={sending || sent} style={{ padding: '8px 20px', borderRadius: 7, border: 'none', background: sent ? GREEN : RED, color: 'white', fontSize: 12, fontWeight: 700, cursor: sending || sent ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
-            {sending ? 'Sending…' : sent ? '✓ Sent to Client' : 'Send to Client'}
+          <button onClick={textToClient} disabled={texting} style={{ padding: '8px 18px', borderRadius: 7, border: `1px solid ${prefersText ? RED : 'rgba(255,255,255,0.15)'}`, background: prefersText && !texted ? RED : 'transparent', color: texted ? GREEN : 'white', fontSize: 12, fontWeight: 700, cursor: texting ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
+            {texting ? 'Opening…' : texted ? '✓ Text Opened' : 'Send via Text'}
+          </button>
+          <button onClick={sendToClient} disabled={sending || sent} style={{ padding: '8px 20px', borderRadius: 7, border: prefersText ? '1px solid rgba(255,255,255,0.15)' : 'none', background: sent ? GREEN : prefersText ? 'transparent' : RED, color: 'white', fontSize: 12, fontWeight: 700, cursor: sending || sent ? 'not-allowed' : 'pointer', fontFamily: 'inherit' }}>
+            {sending ? 'Sending…' : sent ? '✓ Emailed' : 'Send via Email'}
           </button>
         </div>
       </div>
